@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://ciki4q137urrf"]
 
-[ext_resource type="Script" uid="uid://dsd40ibyixocd" path="res://scripts/hamster_control.gd" id="1_ejryl"]
 [ext_resource type="Script" uid="uid://30m6v70d2ecv" path="res://scripts/camera_3d.gd" id="2_apgft"]
+[ext_resource type="Script" uid="uid://dv4p3s7ptfebh" path="res://scripts/input_management_component_script.gd" id="2_tpwgc"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ftygx"]
 resource_name = "Material.003"
@@ -230,7 +230,6 @@ shadow_mesh = SubResource("ArrayMesh_2521q")
 size = Vector3(0.385437, 0.30786133, 0.14257813)
 
 [node name="hamster" type="CharacterBody3D" unique_id=1051102226]
-script = ExtResource("1_ejryl")
 
 [node name="base" type="MeshInstance3D" parent="." unique_id=882870720]
 transform = Transform3D(0.19816, 0, 0, 0, 0.16083999, 0, 0, 0, 0.06764, 0, 0.17094842, 0)
@@ -260,5 +259,7 @@ spring_length = 3.0
 
 [node name="Camera3D" type="Camera3D" parent="camera pivot/SpringArm3D" unique_id=1325418538]
 transform = Transform3D(1, 0, 0, 0, 0.89797795, 0.4400404, 0, -0.4400404, 0.89797795, 0, 1.1774467, 1.7947507)
-fov = 50.1
 script = ExtResource("2_apgft")
+
+[node name="InputManagementComponent" type="Node" parent="." unique_id=2068724120]
+script = ExtResource("2_tpwgc")

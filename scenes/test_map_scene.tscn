@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://cla33c2qqx78a"]
+[gd_scene format=3 uid="uid://cmvvfmpkhvw23"]
 
-[ext_resource type="Texture2D" uid="uid://nu6btp05qtin" path="res://Godot-State-Machine-Third-Person-Controller/addons/JehenoThirdPersonController/Arts/godot-prototype-texture/PNG/grid_1024x1024/grid_black_1024x1024.png" id="1_1ow5t"]
-[ext_resource type="PackedScene" uid="uid://bgkmxyw21pc1m" path="res://Godot-State-Machine-Third-Person-Controller/addons/JehenoThirdPersonController/PlayerCharacter/player_character_scene.tscn" id="2_kw53q"]
+[ext_resource type="PackedScene" uid="uid://ciki4q137urrf" path="res://scenes/hamster.tscn" id="2_88bmb"]
+[ext_resource type="Script" path="res://scripts/hamster_controllah.gd" id="2_jgwon"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6f4by"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -18,9 +18,12 @@ glow_enabled = true
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_xuepk"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5msvw"]
+load_path = "res://.godot/imported/grid_black_1024x1024.png-32251105a6cf7e1645fe6a43454d9eb6.s3tc.ctex"
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bwcgl"]
 diffuse_mode = 1
-albedo_texture = ExtResource("1_1ow5t")
+albedo_texture = SubResource("CompressedTexture2D_5msvw")
 metallic_specular = 0.0
 uv1_scale = Vector3(0.5, 0.5, 0.5)
 uv1_triplanar = true
@@ -127,5 +130,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2, -6)
 polygon = PackedVector2Array(0, 0, 0, 2, 6, 0)
 depth = 6.0
 
-[node name="PlayerCharacter" parent="." unique_id=121184384 instance=ExtResource("2_kw53q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6, -18)
+[node name="hamster" parent="." unique_id=1051102226 instance=ExtResource("2_88bmb")]
+collision_layer = 2
+script = ExtResource("2_jgwon")
+sens = 0.05
+speed = 10
+rotation_speed = 0.1
+gravity = 30
+jump_velocity = 10

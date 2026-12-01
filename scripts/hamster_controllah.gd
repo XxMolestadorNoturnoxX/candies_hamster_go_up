@@ -29,7 +29,7 @@ var target_character_rotation_y:float=0.0
 
 
 var currentCheckpoint: Marker3D
-
+var candies: int
 
 func _ready() -> void:
 	Input.mouse_mode=Input.MOUSE_MODE_CAPTURED

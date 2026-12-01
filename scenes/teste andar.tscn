@@ -5,6 +5,20 @@
 [ext_resource type="PackedScene" uid="uid://b0l5cuad1kbxp" path="res://3D models/cudo.tscn" id="3_fitad"]
 [ext_resource type="Script" uid="uid://d2a6tg5vr80vt" path="res://moving_object.gd" id="4_58pel"]
 [ext_resource type="PackedScene" uid="uid://bwmkj4qlutj4" path="res://3D models/osso.tscn" id="4_rgy3g"]
+[ext_resource type="PackedScene" uid="uid://cc6cfs7ac2h8o" path="res://scenes/checkpoint.tscn" id="5_rgy3g"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fitad"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_d8mrn"]
+sky_material = SubResource("ProceduralSkyMaterial_fitad")
+
+[sub_resource type="Environment" id="Environment_rgy3g"]
+background_mode = 2
+sky = SubResource("Sky_d8mrn")
+tonemap_mode = 2
+glow_enabled = true
 
 [node name="teste" type="Node3D" unique_id=827494205]
 
@@ -31,4 +45,23 @@ stop_time = Vector2(1, 1.69)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5781646, -12.539375)
 
 [node name="osso" parent="Node3D" unique_id=783294541 instance=ExtResource("4_rgy3g")]
+<<<<<<< HEAD
 transform = Transform3D(0.03413839, -0.036531772, 0, 0.036531772, 0.03413839, 0, 0, 0, 0.05, -1.812487, 0.7340863, -0.22241294)
+=======
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.06741941, -0.14826661, -0.8150464)
+
+[node name="Environment" type="Node3D" parent="." unique_id=1684724187]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=893350477]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 46.7243, -24.7815)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1670913753]
+environment = SubResource("Environment_rgy3g")
+
+[node name="checkpoint" parent="." unique_id=118937279 instance=ExtResource("5_rgy3g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00041019917, -0.8177842, -0.034347177)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=251044294]
+transform = Transform3D(1, 0, 0, 0, 0.89797795, 0.4400404, 0, -0.4400404, 0.89797795, 0, 1.1774467, 1.7947507)
+>>>>>>> origin/main

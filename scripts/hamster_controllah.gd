@@ -1,57 +1,119 @@
 extends CharacterBody3D
-@onready var camera_pivot: Node3D = $"camera pivot"
+
+class_name Hamster
+
+@onready var camera_pivoty: Node3D = $"camera pivoty"
+@onready var camera_pivotx: Node3D = $"camera pivoty/camera pivotx"
 @onready var modelo: Node3D = $modelo
 #@onready var animation_player: AnimationPlayer = $modelo/AnimationPlayer
+@onready var controllah_pivot: Node3D = $"controllah pivot"
+@onready var coyote_time: Timer = $coyoteTime
+@onready var jump_grace_time: Timer = $jumpGraceTime
+@onready var falling_death_time: Timer = $fallingDeathTime
+@onready var funny_fall_time: Timer = $funnyFallTime
+@onready var dummy_camera: Node3D = $"camera pivoty/camera pivotx/SpringArm3D/dummy_camera"
 
+var isFloored: bool
+var jumped: bool
 
 @export var sens:=0.1
 @export var speed:=10
 @export var rotation_speed := 0.1
 @export var gravity:=30
 @export var jump_velocity:=10
+@export var jump_counter_velocity:=3
+@export var max_vertical_camera_angle:=69
 var input_dir:Vector2=Vector2.ZERO
 var target_character_rotation_y:float=0.0
+
+
+var currentCheckpoint: Marker3D
+
+
 func _ready() -> void:
 	Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		rotate_y(deg_to_rad(-event.relative.x*sens))
-		camera_pivot.rotate_y(deg_to_rad(-event.relative.x*sens))
-		camera_pivot.rotate_x(deg_to_rad(event.relative.y*sens))
-		
-		camera_pivot.rotation.x=clamp(camera_pivot.rotation.x,deg_to_rad(-20),deg_to_rad(20))
+		#rotate_y(deg_to_rad(-event.relative.x*sens))
+		var mouseAngleRad = Vector2(deg_to_rad(event.relative.y*sens), deg_to_rad(-event.relative.x*sens))
+		camera_pivoty.rotate_y(mouseAngleRad.y)
+		controllah_pivot.rotate_y(mouseAngleRad.y)
+		camera_pivotx.rotate_x(mouseAngleRad.x)
+		#var rotationn := Basis.from_euler(Vector3(deg_to_rad(-event.relative.x), deg_to_rad(event.relative.y), 0.0)) # default order is YXZ, see docs
+		#camera_pivot.basis *= rotationn
+		var mvca = max_vertical_camera_angle
+		camera_pivotx.rotation.x=clamp(camera_pivotx.rotation.x,deg_to_rad(-mvca),deg_to_rad(mvca))
+	if Input.is_action_pressed("respawn"):
+		respawn()
 
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y-=gravity*delta
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y=jump_velocity
+		if isFloored:
+			isFloored = false
+			coyote_time.start()
+		if falling_death_time.is_stopped():
+			falling_death_time.start()
+	else:
+		if not isFloored:
+			isFloored = true
+			falling_death_time.stop()
+			jumped = false
+			if !jump_grace_time.is_stopped():
+				jump()
+	
+	#if jumped and velocity.y >= jump_counter_velocity:
+		
+	
+	if !falling_death_time.is_stopped() and velocity.y >= 0:
+		falling_death_time.stop()
+	
+	if Input.is_action_just_pressed("jump"):
+		if is_on_floor() or !coyote_time.is_stopped():
+			jump()
+		else:
+			jump_grace_time.start()
 	var input_dir=Input.get_vector("right", "left", "back", "front")
+	input_dir = input_dir.rotated(-controllah_pivot.rotation.y) ##applying pivot
 	var direction=(transform.basis*Vector3(input_dir.x,0,input_dir.y)).normalized()
-	target_character_rotation_y=(Input.get_action_strength("left")-Input.get_action_strength("right"))
-	#if Input.is_action_pressed(&"walk-back") or Input.is_action_pressed(&"walk-front"):
-		#target_character_rotation_y*=0.5
-		#animation_player.play(&"walk")
-	#if target_character_rotation_y!=0:
-		#animation_player.play(&"walk")
-	#elif input_dir.x==0 and input_dir.y==0:
-		#animation_player.play(&"idle")
-	target_character_rotation_y=deg_to_rad(target_character_rotation_y*30)
-
-	modelo.rotation.y=lerp_angle(modelo.rotation.y,target_character_rotation_y,rotation_speed)
 	
 	if direction:
-
+		target_character_rotation_y=(Input.get_action_strength("left")-Input.get_action_strength("right"))
+		if Input.is_action_pressed("back") or Input.is_action_pressed("front"):
+			target_character_rotation_y*=0.5
+		target_character_rotation_y=deg_to_rad(target_character_rotation_y*30)
+		target_character_rotation_y += controllah_pivot.rotation.y    ##applying pivot
+		modelo.rotation.y=lerp_angle(modelo.rotation.y,target_character_rotation_y,rotation_speed)
+		
 		velocity.x=direction.x*speed
 		velocity.z=direction.z*speed
 	else :
 		velocity.x=move_toward(velocity.x,0,speed)
 		velocity.z=move_toward(velocity.z,0,speed)
-	move_and_slide()	
-		
-	
-		
-	
-	
+	move_and_slide()
+
+func jump():
+	if jumped: return
+	velocity.y=jump_velocity
+	jumped = true
+
+func respawn():
+	if !currentCheckpoint: return
+	velocity = Vector3.ZERO
+	global_position = currentCheckpoint.global_position
+	#rotation = currentCheckpoint.rotation
+	##TODO fazer spawnar olhando pro lugar certo
+	dummy_camera.disable = false
+
+
+func _on_falling_death_time_timeout() -> void:
+	funny_fall()
+
+func funny_fall():
+	dummy_camera.disable = true
+	funny_fall_time.start()
+
+func _on_funny_fall_time_timeout() -> void:
+	respawn()

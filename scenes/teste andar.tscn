@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://cqdxmfcaotn3w"]
 
-[ext_resource type="PackedScene" uid="uid://c5tbs4acd00nt" path="res://scenes/bolo.tscn" id="1_ry2d1"]
+[ext_resource type="PackedScene" uid="uid://c5tbs4acd00nt" path="res://3D models/bolo.tscn" id="1_ry2d1"]
 [ext_resource type="PackedScene" uid="uid://ciki4q137urrf" path="res://scenes/hamster.tscn" id="2_rooo4"]
+[ext_resource type="PackedScene" uid="uid://b0l5cuad1kbxp" path="res://3D models/cudo.tscn" id="3_fitad"]
+[ext_resource type="PackedScene" uid="uid://bwmkj4qlutj4" path="res://3D models/osso.tscn" id="4_rgy3g"]
 
 [node name="teste" type="Node3D" unique_id=827494205]
 
@@ -10,3 +12,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.389091, -1.9274158, -1.2676
 
 [node name="hamster" parent="." unique_id=1051102226 instance=ExtResource("2_rooo4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003798604, 0, -0.0552665)
+
+[node name="Node3D" type="Node3D" parent="." unique_id=2102499520]
+
+[node name="sfsdfg" parent="Node3D" unique_id=981486011 instance=ExtResource("3_fitad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -4)
+
+[node name="osso" parent="Node3D" unique_id=783294541 instance=ExtResource("4_rgy3g")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.06741941, -0.14826661, -0.8150464)

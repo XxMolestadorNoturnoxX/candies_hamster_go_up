@@ -37,6 +37,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_0vsdn")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_lssoj"]
+size = Vector3(2, 0.045355108, 1.8860242)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kotvx"]
 resource_name = "Material.001"
 cull_mode = 2
@@ -77,11 +80,15 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_508md")
 
-[node name="enem" type="Node3D" unique_id=1631105030]
+[node name="enem" type="StaticBody3D" unique_id=996518461]
 
 [node name="Plane" type="MeshInstance3D" parent="." unique_id=1996632762]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99985766, 0.042751074, 0, 0.23403573)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99985766, 0.042751074, 0, 0.34554362)
 mesh = SubResource("ArrayMesh_kfe4k")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1340051125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99985766, 0.042751074, -0.022677554, 0.28722367)
+shape = SubResource("BoxShape3D_lssoj")
 
 [node name="Plane_001" type="MeshInstance3D" parent="." unique_id=67437763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99985766, 0.042751074, 0, 0.23403573)

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cqdxmfcaotn3w"]
+
+[ext_resource type="PackedScene" uid="uid://c5tbs4acd00nt" path="res://scenes/bolo.tscn" id="1_ry2d1"]
+[ext_resource type="PackedScene" uid="uid://ciki4q137urrf" path="res://scenes/hamster.tscn" id="2_rooo4"]
+
+[node name="teste" type="Node3D" unique_id=827494205]
+
+[node name="bolo" parent="." unique_id=295728984 instance=ExtResource("1_ry2d1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.389091, -1.9274158, -1.2676406)
+
+[node name="hamster" parent="." unique_id=1051102226 instance=ExtResource("2_rooo4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003798604, 0, -0.0552665)

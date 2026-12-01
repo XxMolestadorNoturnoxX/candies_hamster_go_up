@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cr4ni3ganmto7"
-path="res://.godot/imported/Bolobeta.glb-40dbede7634909202fdafb3146928d22.scn"
+path="res://.godot/imported/Bolobeta.glb-2041d300f185cb438f6a65903d48ff1a.scn"
 
 [deps]
 
-source_file="res://Bolobeta.glb"
-dest_files=["res://.godot/imported/Bolobeta.glb-40dbede7634909202fdafb3146928d22.scn"]
+source_file="res://3D models/Bolobeta.glb"
+dest_files=["res://.godot/imported/Bolobeta.glb-2041d300f185cb438f6a65903d48ff1a.scn"]
 
 [params]
 

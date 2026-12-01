@@ -1,5 +1,7 @@
 [gd_scene format=4 uid="uid://ciki4q137urrf"]
 
+[ext_resource type="Script" uid="uid://dsd40ibyixocd" path="res://scripts/hamster_control.gd" id="1_ejryl"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ftygx"]
 resource_name = "Material.003"
 cull_mode = 2
@@ -227,23 +229,24 @@ shadow_mesh = SubResource("ArrayMesh_2521q")
 size = Vector3(0.385437, 0.30786133, 0.14257813)
 
 [node name="hamster" type="CharacterBody3D" unique_id=1051102226]
+script = ExtResource("1_ejryl")
 
 [node name="base" type="MeshInstance3D" parent="." unique_id=882870720]
-transform = Transform3D(0.19816, 0, 0, 0, 0.16083999, 0, 0, 0, 0.06764, 0.23847562, 0.5940977, 3.6269555)
+transform = Transform3D(0.19816, 0, 0, 0, 0.16083999, 0, 0, 0, 0.06764, 0, 0.17094842, 0)
 mesh = SubResource("ArrayMesh_qftsn")
 
 [node name="door" type="MeshInstance3D" parent="." unique_id=1995410217]
-transform = Transform3D(0.19672, 0, 0, 0, 0.16163999, 0, 0, 0, 0.06796, 0.23536894, 0.5940977, 3.6257176)
+transform = Transform3D(0.19672, 0, 0, 0, 0.16163999, 0, 0, 0, 0.06796, 0, 0.17094842, 0)
 mesh = SubResource("ArrayMesh_4xk2c")
 
 [node name="brostemp" type="MeshInstance3D" parent="." unique_id=1765060643]
-transform = Transform3D(0.04, 0, 0, 0, -1.7484555e-09, -0.04, 0, 0.04, -1.7484555e-09, 0.35589308, 0.7088708, 3.6937351)
+transform = Transform3D(0.04, 0, 0, 0, -1.7484555e-09, -0.04, 0, 0.04, -1.7484555e-09, 0, 0.17094842, 0)
 mesh = SubResource("ArrayMesh_wvi61")
 
 [node name="texto" type="MeshInstance3D" parent="." unique_id=1507149105]
-transform = Transform3D(0.0042815763, 0, 0, 0, -1.8715365e-10, -0.0023770297, 0, 0.0042815763, -1.03903275e-10, 0.30620682, 0.71199024, 3.6937404)
+transform = Transform3D(0.0042815763, 0, 0, 0, -1.8715365e-10, -0.0023770297, 0, 0.0042815763, -1.03903275e-10, 0, 0.17094842, 0)
 mesh = SubResource("ArrayMesh_6ocfb")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1259633696]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23450989, 0.60564864, 3.6272993)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17094842, 0)
 shape = SubResource("BoxShape3D_xrivr")

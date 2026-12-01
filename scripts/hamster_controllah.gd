@@ -64,8 +64,8 @@ func _physics_process(delta: float) -> void:
 			if !jump_grace_time.is_stopped():
 				jump()
 	
-	#if jumped and velocity.y >= jump_counter_velocity:
-		
+	if jumped and not Input.is_action_pressed("jump") and velocity.y >= jump_counter_velocity:
+		velocity.y-=jump_counter_velocity
 	
 	if !falling_death_time.is_stopped() and velocity.y >= 0:
 		falling_death_time.stop()

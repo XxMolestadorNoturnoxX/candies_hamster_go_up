@@ -254,12 +254,16 @@ mesh = SubResource("ArrayMesh_6ocfb")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17094842, 0)
 shape = SubResource("BoxShape3D_xrivr")
 
-[node name="camera pivot" type="Node3D" parent="." unique_id=673513157]
+[node name="camera pivoty" type="Node3D" parent="." unique_id=407342679]
+
+[node name="camera pivotx" type="Node3D" parent="camera pivoty" unique_id=673513157]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.3422404, 0)
 
-[node name="SpringArm3D" type="SpringArm3D" parent="camera pivot" unique_id=2122545963]
+[node name="SpringArm3D" type="SpringArm3D" parent="camera pivoty/camera pivotx" unique_id=2122545963]
 spring_length = 3.0
 
-[node name="Camera3D" type="Camera3D" parent="camera pivot/SpringArm3D" unique_id=1325418538]
+[node name="Camera3D" type="Camera3D" parent="camera pivoty/camera pivotx/SpringArm3D" unique_id=1325418538]
 transform = Transform3D(1, 0, 0, 0, 0.89797795, 0.4400404, 0, -0.4400404, 0.89797795, 0, 1.1774467, 1.7947507)
 script = ExtResource("2_apgft")
+
+[node name="controllah pivot" type="Node3D" parent="." unique_id=66579550]

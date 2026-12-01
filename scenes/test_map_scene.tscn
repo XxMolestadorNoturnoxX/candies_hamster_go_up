@@ -131,8 +131,3 @@ depth = 6.0
 
 [node name="hamster" parent="." unique_id=1051102226 instance=ExtResource("2_88bmb")]
 collision_layer = 2
-sens = null
-speed = null
-rotation_speed = null
-gravity = null
-jump_velocity = null

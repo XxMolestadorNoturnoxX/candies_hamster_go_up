@@ -117,3 +117,7 @@ func funny_fall():
 
 func _on_funny_fall_time_timeout() -> void:
 	respawn()
+
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	$"../../CanvasLayer".show()

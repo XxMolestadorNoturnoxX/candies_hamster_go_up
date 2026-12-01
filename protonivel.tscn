@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://cnvo78m3lh62l"]
+
+[ext_resource type="PackedScene" uid="uid://c5tbs4acd00nt" path="res://3D models/bolo.tscn" id="1_4cl4w"]
+[ext_resource type="PackedScene" uid="uid://b8wew5q2o3sot" path="res://3D models/cavalo.tscn" id="2_p7hu7"]
+[ext_resource type="PackedScene" uid="uid://b0l5cuad1kbxp" path="res://3D models/cudo.tscn" id="3_web8t"]
+[ext_resource type="PackedScene" uid="uid://cxji8h73bqtk0" path="res://3D models/dardo.tscn" id="4_lblds"]
+[ext_resource type="PackedScene" uid="uid://bkjey40ajynvn" path="res://3D models/enem.tscn" id="5_h16e2"]
+[ext_resource type="PackedScene" uid="uid://dwr80qc2nl813" path="res://3D models/espadaasta.tscn" id="6_k6yw3"]
+[ext_resource type="PackedScene" uid="uid://cat0v5cm8lkrq" path="res://3D models/grenada.tscn" id="7_hj8k2"]
+[ext_resource type="PackedScene" uid="uid://dj8dj4creyohm" path="res://3D models/jinwoodagger_(2).tscn" id="8_w7d4b"]
+[ext_resource type="PackedScene" uid="uid://bwq3p8v3sppy" path="res://3D models/maquinadelavar.tscn" id="9_d3kb4"]
+[ext_resource type="PackedScene" uid="uid://b83y7v5qibl18" path="res://3D models/marreta.tscn" id="10_ut4hn"]
+[ext_resource type="PackedScene" uid="uid://bwmkj4qlutj4" path="res://3D models/osso.tscn" id="11_huefc"]
+[ext_resource type="PackedScene" uid="uid://cm2aue8v7ya6a" path="res://3D models/picole.tscn" id="12_x6tbi"]
+[ext_resource type="PackedScene" uid="uid://st0cdj1k75lt" path="res://3D models/pie.tscn" id="13_lyikf"]
+[ext_resource type="PackedScene" uid="uid://cvjh7f2a1awn3" path="res://3D models/pirulito_bola.tscn" id="14_2aae6"]
+[ext_resource type="PackedScene" uid="uid://eurusen7hwwf" path="res://3D models/pudim.tscn" id="15_0rjtj"]
+[ext_resource type="PackedScene" uid="uid://1bg2pa6wi75p" path="res://3D models/rose_sword.tscn" id="16_ncbpw"]
+[ext_resource type="PackedScene" uid="uid://cik4t6cxb0n82" path="res://3D models/war_drobe.tscn" id="17_gr2qw"]
+[ext_resource type="PackedScene" uid="uid://cdpsxiwlqimyg" path="res://3D models/xair.tscn" id="18_kn4u8"]
+[ext_resource type="PackedScene" uid="uid://c8l4u0oivja4c" path="res://3D models/xest.tscn" id="19_jl0f1"]
+[ext_resource type="PackedScene" uid="uid://ciki4q137urrf" path="res://scenes/hamster.tscn" id="20_2v5pf"]
+[ext_resource type="Script" uid="uid://cmklc08n4qks3" path="res://area_3d.gd" id="21_p7hu7"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4cl4w"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_d8mrn"]
+sky_material = SubResource("ProceduralSkyMaterial_4cl4w")
+
+[sub_resource type="Environment" id="Environment_p7hu7"]
+background_mode = 2
+sky = SubResource("Sky_d8mrn")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xrivr"]
+size = Vector3(9.948975, 5.628784, 10.137939)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xrivr"]
+font_size = 32
+font_color = Color(0.99607843, 0.21960784, 0.40392157, 1)
+
+[node name="protonivel" type="Node3D" unique_id=1944153853]
+
+[node name="Environment" type="Node3D" parent="." unique_id=993701703]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=100441175]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 46.7243, -24.7815)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=97161839]
+environment = SubResource("Environment_p7hu7")
+
+[node name="hamster" parent="Environment" unique_id=1051102226 instance=ExtResource("20_2v5pf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8948198, -0.9875818)
+speed = 7
+gravity = 27
+jump_velocity = 15
+
+[node name="bolo" parent="." unique_id=295728984 instance=ExtResource("1_4cl4w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.153702, 4.2513666, 6.346832)
+
+[node name="cavalo" parent="." unique_id=1454447384 instance=ExtResource("2_p7hu7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.627632, 0, 51.29522)
+
+[node name="sfsdfg2" parent="." unique_id=797306801 instance=ExtResource("3_web8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.277321, 1.368082, -1.5414853)
+
+[node name="dardo" parent="." unique_id=1400289670 instance=ExtResource("4_lblds")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.135111, -4.0741825, 10.0473)
+
+[node name="enem" parent="." unique_id=996518461 instance=ExtResource("5_h16e2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3708115, -5.217437, 8.9093485)
+
+[node name="espadaasta" parent="." unique_id=1075843912 instance=ExtResource("6_k6yw3")]
+transform = Transform3D(0.5333245, -0.8433685, 0.0655331, 0.8451853, 0.53447336, 0, -0.035025697, 0.055387612, 0.9978504, 5.8918715, 3.33673, 8.221783)
+
+[node name="grenada" parent="." unique_id=678353024 instance=ExtResource("7_hj8k2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.98283243, 4.960497, 8.864268)
+
+[node name="jinwoodagger (2)" parent="." unique_id=1799078974 instance=ExtResource("8_w7d4b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.455192, 6.8830624, 0)
+
+[node name="maquinadelavar" parent="." unique_id=1504130674 instance=ExtResource("9_d3kb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.636869, 0, 29.397774)
+
+[node name="marreta" parent="." unique_id=2138413517 instance=ExtResource("10_ut4hn")]
+transform = Transform3D(-0.09935524, 0.011336038, -0.00017528463, 0, -0.0015460752, -0.09998804, -0.011337392, -0.09934336, 0.0015361067, 25.045082, 5.8056145, 5.5927258)
+
+[node name="osso" parent="." unique_id=783294541 instance=ExtResource("11_huefc")]
+transform = Transform3D(1, 0, 0, 0, -0.12845324, -0.99171555, 0, 0.99171555, -0.12845324, -10.408891, -10.017454, 36.84395)
+
+[node name="picole" parent="." unique_id=282615235 instance=ExtResource("12_x6tbi")]
+
+[node name="pie" parent="." unique_id=2053923345 instance=ExtResource("13_lyikf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8768725, 6.7247705, 8.96486)
+
+[node name="pirulito_bola" parent="." unique_id=846155919 instance=ExtResource("14_2aae6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.183172, 0, 4.795555)
+
+[node name="pudim" parent="." unique_id=465074470 instance=ExtResource("15_0rjtj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.223555, -2.3364592, 19.690884)
+
+[node name="rose_sword" parent="." unique_id=195921518 instance=ExtResource("16_ncbpw")]
+
+[node name="war drobe" parent="." unique_id=191953300 instance=ExtResource("17_gr2qw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.1096, 2.4992738, 5.5104094)
+
+[node name="xair" parent="." unique_id=1710650153 instance=ExtResource("18_kn4u8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.1933398, 0)
+
+[node name="xest" parent="." unique_id=1555384313 instance=ExtResource("19_jl0f1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0298805, -2.1986153, 0)
+
+[node name="sfsdfg" parent="." unique_id=942858926 instance=ExtResource("3_web8t")]
+transform = Transform3D(-0.45614552, -0.8899052, 0, 0.8899052, -0.45614552, 0, 0, 0, 1, 14.495217, 6.5627813, 9.456258)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=582890648]
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1999786852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5856, 0, 51.591507)
+script = ExtResource("21_p7hu7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2127157210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6986084, 2.314392, 1.6417236)
+shape = SubResource("BoxShape3D_xrivr")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=820379047]
+visible = false
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1809127283]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1140.0
+offset_bottom = 629.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="CanvasLayer/Control" unique_id=1831930743]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.344
+anchor_top = 0.606
+anchor_right = 0.688
+anchor_bottom = 0.83800006
+offset_left = 173.84
+offset_top = -70.67401
+offset_right = -210.32
+offset_bottom = -208.60205
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 8
+text = "kys"
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control" unique_id=541080153]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1.540184e-06, 0.39762858, 0.4837091, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=526864312]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.65500003
+anchor_right = 0.642
+anchor_bottom = 0.74700004
+offset_left = -533.0
+offset_top = -140.99503
+offset_right = 453.12
+offset_bottom = -110.86304
+grow_horizontal = 2
+grow_vertical = 2
+text = "CONGARTES YOU WON!!!!!!!!!!!!!!!!!!!!!!!!!!!! WOOOOOWWWWWWWWWW"
+label_settings = SubResource("LabelSettings_xrivr")
+
+[connection signal="body_entered" from="Area3D" to="Environment/hamster" method="_on_area_3d_body_entered"]

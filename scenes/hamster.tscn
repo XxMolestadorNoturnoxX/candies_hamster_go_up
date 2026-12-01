@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://ciki4q137urrf"]
 
 [ext_resource type="Script" uid="uid://i137tef27jn0" path="res://scripts/hamster_controllah.gd" id="1_apgft"]
-[ext_resource type="Script" uid="uid://30m6v70d2ecv" path="res://scripts/camera_3d.gd" id="2_apgft"]
+[ext_resource type="Script" uid="uid://b873klyi5xfv4" path="res://scenes/dummy_camera.gd" id="2_apgft"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ftygx"]
 resource_name = "Material.003"
@@ -263,16 +263,26 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 [node name="SpringArm3D" type="SpringArm3D" parent="camera pivoty/camera pivotx" unique_id=2122545963]
 spring_length = 3.0
 
-[node name="Camera3D" type="Camera3D" parent="camera pivoty/camera pivotx/SpringArm3D" unique_id=1325418538]
-transform = Transform3D(1, 0, 0, 0, 0.89797795, 0.4400404, 0, -0.4400404, 0.89797795, 0, 1.1774467, 1.7947507)
+[node name="dummy_camera" type="Node3D" parent="camera pivoty/camera pivotx/SpringArm3D" unique_id=122666933]
 script = ExtResource("2_apgft")
 
 [node name="controllah pivot" type="Node3D" parent="." unique_id=66579550]
 
-[node name="coyotetime" type="Timer" parent="." unique_id=1574348635]
+[node name="coyoteTime" type="Timer" parent="." unique_id=1574348635]
 wait_time = 0.3
 one_shot = true
 
-[node name="jumpgrace" type="Timer" parent="." unique_id=1837896422]
+[node name="jumpGraceTime" type="Timer" parent="." unique_id=1837896422]
 wait_time = 0.3
 one_shot = true
+
+[node name="fallingDeathTime" type="Timer" parent="." unique_id=1146278013]
+wait_time = 4.0
+one_shot = true
+
+[node name="funnyFallTime" type="Timer" parent="." unique_id=956022693]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="fallingDeathTime" to="." method="_on_falling_death_time_timeout"]
+[connection signal="timeout" from="funnyFallTime" to="." method="_on_funny_fall_time_timeout"]

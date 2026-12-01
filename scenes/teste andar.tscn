@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ciki4q137urrf" path="res://scenes/hamster.tscn" id="2_rooo4"]
 [ext_resource type="PackedScene" uid="uid://b0l5cuad1kbxp" path="res://3D models/cudo.tscn" id="3_fitad"]
 [ext_resource type="PackedScene" uid="uid://bwmkj4qlutj4" path="res://3D models/osso.tscn" id="4_rgy3g"]
+[ext_resource type="PackedScene" uid="uid://cc6cfs7ac2h8o" path="res://scenes/checkpoint.tscn" id="5_rgy3g"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fitad"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -42,3 +43,9 @@ shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1670913753]
 environment = SubResource("Environment_rgy3g")
+
+[node name="checkpoint" parent="." unique_id=118937279 instance=ExtResource("5_rgy3g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00041019917, -0.8177842, -0.034347177)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=251044294]
+transform = Transform3D(1, 0, 0, 0, 0.89797795, 0.4400404, 0, -0.4400404, 0.89797795, 0, 1.1774467, 1.7947507)

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cc6cfs7ac2h8o"]
+
+[ext_resource type="Script" uid="uid://cil04phdn8fjm" path="res://scenes/checkpoint.gd" id="1_yyywg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o4tx0"]
+
+[node name="checkpoint" type="Node3D" unique_id=118937279 groups=["checkpoints"]]
+script = ExtResource("1_yyywg")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=820168841]
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1471805491]
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1650939351]
+shape = SubResource("BoxShape3D_o4tx0")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

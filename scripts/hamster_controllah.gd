@@ -16,7 +16,11 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
+<<<<<<< HEAD
 		rotate_y(deg_to_rad(-event.relative.x*sens))
+=======
+		camera_pivot.rotate_y(deg_to_rad(-event.relative.x*sens))
+>>>>>>> origin/main
 		camera_pivot.rotate_x(deg_to_rad(event.relative.y*sens))
 		camera_pivot.rotation.x=clamp(camera_pivot.rotation.x,deg_to_rad(-20),deg_to_rad(20))
 

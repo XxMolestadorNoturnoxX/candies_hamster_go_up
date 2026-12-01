@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 [gd_scene format=4 uid="uid://ciki4q137urrf"]
+=======
+[gd_scene format=4 uid="uid://b358shu1wxsv4"]
+>>>>>>> 8accb2a (added)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ftygx"]
 resource_name = "Material.003"

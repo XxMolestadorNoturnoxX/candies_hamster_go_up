@@ -4,6 +4,11 @@ extends CharacterBody3D
 @onready var modelo: Node3D = $modelo
 #@onready var animation_player: AnimationPlayer = $modelo/AnimationPlayer
 @onready var controllah_pivot: Node3D = $"controllah pivot"
+@onready var coyote_time: Timer = $coyotetime
+@onready var jump_grace: Timer = $jumpgrace
+
+var isFloored: bool
+var jumped: bool
 
 @export var sens:=0.1
 @export var speed:=10
@@ -30,8 +35,21 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y-=gravity*delta
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y=jump_velocity
+		if isFloored:
+			isFloored = false
+			coyote_time.start()
+	else:
+		if not isFloored:
+			isFloored = true
+			jumped = false
+			if !jump_grace.is_stopped():
+				jump()
+	
+	if Input.is_action_just_pressed("jump"):
+		if is_on_floor() or !coyote_time.is_stopped():
+			jump()
+		else:
+			jump_grace.start()
 	var input_dir=Input.get_vector("right", "left", "back", "front")
 	input_dir = input_dir.rotated(-controllah_pivot.rotation.y) ##applying pivot
 	var direction=(transform.basis*Vector3(input_dir.x,0,input_dir.y)).normalized()
@@ -54,9 +72,9 @@ func _physics_process(delta: float) -> void:
 	else :
 		velocity.x=move_toward(velocity.x,0,speed)
 		velocity.z=move_toward(velocity.z,0,speed)
-	move_and_slide()	
-		
-	
-		
-	
-	
+	move_and_slide()
+
+func jump():
+	if jumped: return
+	velocity.y=jump_velocity
+	jumped = true

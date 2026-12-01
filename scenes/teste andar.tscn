@@ -5,6 +5,19 @@
 [ext_resource type="PackedScene" uid="uid://b0l5cuad1kbxp" path="res://3D models/cudo.tscn" id="3_fitad"]
 [ext_resource type="PackedScene" uid="uid://bwmkj4qlutj4" path="res://3D models/osso.tscn" id="4_rgy3g"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fitad"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_d8mrn"]
+sky_material = SubResource("ProceduralSkyMaterial_fitad")
+
+[sub_resource type="Environment" id="Environment_rgy3g"]
+background_mode = 2
+sky = SubResource("Sky_d8mrn")
+tonemap_mode = 2
+glow_enabled = true
+
 [node name="teste" type="Node3D" unique_id=827494205]
 
 [node name="bolo" parent="." unique_id=295728984 instance=ExtResource("1_ry2d1")]
@@ -20,3 +33,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -4)
 
 [node name="osso" parent="Node3D" unique_id=783294541 instance=ExtResource("4_rgy3g")]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.06741941, -0.14826661, -0.8150464)
+
+[node name="Environment" type="Node3D" parent="." unique_id=1684724187]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=893350477]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 46.7243, -24.7815)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1670913753]
+environment = SubResource("Environment_rgy3g")

@@ -230,6 +230,7 @@ shadow_mesh = SubResource("ArrayMesh_2521q")
 size = Vector3(0.385437, 0.30786133, 0.14257813)
 
 [node name="hamster" type="CharacterBody3D" unique_id=1051102226]
+collision_layer = 2
 script = ExtResource("1_apgft")
 
 [node name="modelo" type="Node3D" parent="." unique_id=364407617]
@@ -267,3 +268,11 @@ transform = Transform3D(1, 0, 0, 0, 0.89797795, 0.4400404, 0, -0.4400404, 0.8979
 script = ExtResource("2_apgft")
 
 [node name="controllah pivot" type="Node3D" parent="." unique_id=66579550]
+
+[node name="coyotetime" type="Timer" parent="." unique_id=1574348635]
+wait_time = 0.3
+one_shot = true
+
+[node name="jumpgrace" type="Timer" parent="." unique_id=1837896422]
+wait_time = 0.3
+one_shot = true

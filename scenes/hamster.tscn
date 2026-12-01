@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://ciki4q137urrf"]
 
-[ext_resource type="Script" uid="uid://dsd40ibyixocd" path="res://scripts/hamster_control.gd" id="1_ejryl"]
+[ext_resource type="Script" uid="uid://i137tef27jn0" path="res://scripts/hamster_controllah.gd" id="1_apgft"]
 [ext_resource type="Script" uid="uid://30m6v70d2ecv" path="res://scripts/camera_3d.gd" id="2_apgft"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ftygx"]
@@ -230,21 +230,23 @@ shadow_mesh = SubResource("ArrayMesh_2521q")
 size = Vector3(0.385437, 0.30786133, 0.14257813)
 
 [node name="hamster" type="CharacterBody3D" unique_id=1051102226]
-script = ExtResource("1_ejryl")
+script = ExtResource("1_apgft")
 
-[node name="base" type="MeshInstance3D" parent="." unique_id=882870720]
+[node name="modelo" type="Node3D" parent="." unique_id=364407617]
+
+[node name="base" type="MeshInstance3D" parent="modelo" unique_id=882870720]
 transform = Transform3D(0.19816, 0, 0, 0, 0.16083999, 0, 0, 0, 0.06764, 0, 0.17094842, 0)
 mesh = SubResource("ArrayMesh_qftsn")
 
-[node name="door" type="MeshInstance3D" parent="." unique_id=1995410217]
+[node name="door" type="MeshInstance3D" parent="modelo" unique_id=1995410217]
 transform = Transform3D(0.19672, 0, 0, 0, 0.16163999, 0, 0, 0, 0.06796, 0, 0.17094842, 0)
 mesh = SubResource("ArrayMesh_4xk2c")
 
-[node name="brostemp" type="MeshInstance3D" parent="." unique_id=1765060643]
+[node name="brostemp" type="MeshInstance3D" parent="modelo" unique_id=1765060643]
 transform = Transform3D(0.04, 0, 0, 0, -1.7484555e-09, -0.04, 0, 0.04, -1.7484555e-09, 0, 0.17094842, 0)
 mesh = SubResource("ArrayMesh_wvi61")
 
-[node name="texto" type="MeshInstance3D" parent="." unique_id=1507149105]
+[node name="texto" type="MeshInstance3D" parent="modelo" unique_id=1507149105]
 transform = Transform3D(0.0042815763, 0, 0, 0, -1.8715365e-10, -0.0023770297, 0, 0.0042815763, -1.03903275e-10, 0, 0.17094842, 0)
 mesh = SubResource("ArrayMesh_6ocfb")
 
@@ -253,7 +255,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17094842, 0)
 shape = SubResource("BoxShape3D_xrivr")
 
 [node name="camera pivot" type="Node3D" parent="." unique_id=673513157]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3422404, 0)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.3422404, 0)
 
 [node name="SpringArm3D" type="SpringArm3D" parent="camera pivot" unique_id=2122545963]
 spring_length = 3.0

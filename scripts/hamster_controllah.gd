@@ -23,6 +23,7 @@ var jumped: bool
 @export var jump_velocity:=10
 @export var jump_counter_velocity:=3
 @export var max_vertical_camera_angle:=69
+@export var max_falling_speed: float = 25
 var input_dir:Vector2=Vector2.ZERO
 var target_character_rotation_y:float=0.0
 
@@ -92,6 +93,9 @@ func _physics_process(delta: float) -> void:
 	else :
 		velocity.x=move_toward(velocity.x,0,speed)
 		velocity.z=move_toward(velocity.z,0,speed)
+	
+	velocity.y = clampf(velocity.y, -max_falling_speed, INF)
+	
 	move_and_slide()
 
 func jump():
@@ -105,14 +109,14 @@ func respawn():
 	global_position = currentCheckpoint.global_position
 	#rotation = currentCheckpoint.rotation
 	##TODO fazer spawnar olhando pro lugar certo
-	dummy_camera.disable = false
+	dummy_camera.disable_pos = false
 
 
 func _on_falling_death_time_timeout() -> void:
 	funny_fall()
 
 func funny_fall():
-	dummy_camera.disable = true
+	dummy_camera.disable_pos = true
 	funny_fall_time.start()
 
 func _on_funny_fall_time_timeout() -> void:

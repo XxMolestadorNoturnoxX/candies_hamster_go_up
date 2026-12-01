@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://ciki4q137urrf"]
 
 [ext_resource type="Script" uid="uid://i137tef27jn0" path="res://scripts/hamster_controllah.gd" id="1_apgft"]
-[ext_resource type="Script" uid="uid://b873klyi5xfv4" path="res://scenes/dummy_camera.gd" id="2_apgft"]
+[ext_resource type="Script" uid="uid://b873klyi5xfv4" path="res://scripts/dummy_camera.gd" id="2_apgft"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ftygx"]
 resource_name = "Material.003"

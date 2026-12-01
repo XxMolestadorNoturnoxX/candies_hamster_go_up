@@ -232,6 +232,7 @@ size = Vector3(0.385437, 0.30786133, 0.14257813)
 [node name="hamster" type="CharacterBody3D" unique_id=1051102226]
 collision_layer = 2
 script = ExtResource("1_apgft")
+jump_counter_velocity = 2
 
 [node name="modelo" type="Node3D" parent="." unique_id=364407617]
 
@@ -269,19 +270,19 @@ script = ExtResource("2_apgft")
 [node name="controllah pivot" type="Node3D" parent="." unique_id=66579550]
 
 [node name="coyoteTime" type="Timer" parent="." unique_id=1574348635]
-wait_time = 0.3
+wait_time = 0.169
 one_shot = true
 
 [node name="jumpGraceTime" type="Timer" parent="." unique_id=1837896422]
-wait_time = 0.3
+wait_time = 0.169
 one_shot = true
 
 [node name="fallingDeathTime" type="Timer" parent="." unique_id=1146278013]
-wait_time = 4.0
+wait_time = 3.0
 one_shot = true
 
 [node name="funnyFallTime" type="Timer" parent="." unique_id=956022693]
-wait_time = 2.0
+wait_time = 10.0
 one_shot = true
 
 [connection signal="timeout" from="fallingDeathTime" to="." method="_on_falling_death_time_timeout"]

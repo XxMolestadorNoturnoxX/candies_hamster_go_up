@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://c5tbs4acd00nt" path="res://3D models/bolo.tscn" id="1_ry2d1"]
 [ext_resource type="PackedScene" uid="uid://ciki4q137urrf" path="res://scenes/hamster.tscn" id="2_rooo4"]
 [ext_resource type="PackedScene" uid="uid://b0l5cuad1kbxp" path="res://3D models/cudo.tscn" id="3_fitad"]
-[ext_resource type="Script" uid="uid://d2a6tg5vr80vt" path="res://moving_object.gd" id="4_58pel"]
 [ext_resource type="PackedScene" uid="uid://bwmkj4qlutj4" path="res://3D models/osso.tscn" id="4_rgy3g"]
 [ext_resource type="PackedScene" uid="uid://cc6cfs7ac2h8o" path="res://scenes/checkpoint.tscn" id="5_rgy3g"]
 
@@ -23,31 +22,17 @@ glow_enabled = true
 [node name="teste" type="Node3D" unique_id=827494205]
 
 [node name="bolo" parent="." unique_id=295728984 instance=ExtResource("1_ry2d1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.389091, -0.5776187, -1.2676406)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.389091, -1.9274158, -1.2676406)
 
 [node name="hamster" parent="." unique_id=1051102226 instance=ExtResource("2_rooo4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003798604, 0, -0.0552665)
 
 [node name="Node3D" type="Node3D" parent="." unique_id=2102499520]
 
-[node name="sfsdfg" parent="Node3D" unique_id=981486011 node_paths=PackedStringArray("markers") instance=ExtResource("3_fitad")]
+[node name="sfsdfg" parent="Node3D" unique_id=981486011 instance=ExtResource("3_fitad")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -4)
-script = ExtResource("4_58pel")
-markers = [NodePath("markers/Marker2"), NodePath("markers/Marker1")]
-speed = [30, 20]
-stop_time = Vector2(1, 1.69)
-
-[node name="markers" type="Node3D" parent="Node3D/sfsdfg" unique_id=1916713210]
-
-[node name="Marker1" type="Marker3D" parent="Node3D/sfsdfg/markers" unique_id=1915919273]
-
-[node name="Marker2" type="Marker3D" parent="Node3D/sfsdfg/markers" unique_id=98724712]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5781646, -12.539375)
 
 [node name="osso" parent="Node3D" unique_id=783294541 instance=ExtResource("4_rgy3g")]
-<<<<<<< HEAD
-transform = Transform3D(0.03413839, -0.036531772, 0, 0.036531772, 0.03413839, 0, 0, 0, 0.05, -1.812487, 0.7340863, -0.22241294)
-=======
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.06741941, -0.14826661, -0.8150464)
 
 [node name="Environment" type="Node3D" parent="." unique_id=1684724187]
@@ -64,4 +49,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00041019917, -0.8177842, -
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=251044294]
 transform = Transform3D(1, 0, 0, 0, 0.89797795, 0.4400404, 0, -0.4400404, 0.89797795, 0, 1.1774467, 1.7947507)
->>>>>>> origin/main

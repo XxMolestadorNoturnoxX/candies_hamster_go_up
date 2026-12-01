@@ -209,7 +209,7 @@ shadow_mesh = SubResource("ArrayMesh_1r7vl")
 [sub_resource type="BoxShape3D" id="BoxShape3D_xrivr"]
 size = Vector3(2.0632324, 2.0876465, 1.9985352)
 
-[node name="sfsdfg" type="StaticBody3D" unique_id=981486011]
+[node name="sfsdfg" type="AnimatableBody3D" unique_id=797306801]
 
 [node name="Cubo" type="MeshInstance3D" parent="." unique_id=709124171]
 mesh = SubResource("ArrayMesh_4qoll")

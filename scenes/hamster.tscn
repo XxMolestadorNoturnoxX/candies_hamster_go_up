@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://ciki4q137urrf"]
 
 [ext_resource type="Script" uid="uid://dsd40ibyixocd" path="res://scripts/hamster_control.gd" id="1_ejryl"]
+[ext_resource type="Script" uid="uid://30m6v70d2ecv" path="res://scripts/camera_3d.gd" id="2_apgft"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ftygx"]
 resource_name = "Material.003"
@@ -250,3 +251,14 @@ mesh = SubResource("ArrayMesh_6ocfb")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1259633696]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17094842, 0)
 shape = SubResource("BoxShape3D_xrivr")
+
+[node name="camera pivot" type="Node3D" parent="." unique_id=673513157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3422404, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="camera pivot" unique_id=2122545963]
+spring_length = 3.0
+
+[node name="Camera3D" type="Camera3D" parent="camera pivot/SpringArm3D" unique_id=1325418538]
+transform = Transform3D(1, 0, 0, 0, 0.89797795, 0.4400404, 0, -0.4400404, 0.89797795, 0, 1.1774467, 1.7947507)
+fov = 50.1
+script = ExtResource("2_apgft")

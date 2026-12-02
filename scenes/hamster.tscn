@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://i137tef27jn0" path="res://scripts/hamster_controllah.gd" id="1_apgft"]
 [ext_resource type="Script" uid="uid://b873klyi5xfv4" path="res://scripts/dummy_camera.gd" id="2_apgft"]
 [ext_resource type="Script" uid="uid://cwiq4symi6x06" path="res://scripts/label.gd" id="3_tpwgc"]
+[ext_resource type="PackedScene" uid="uid://btcyw2ppxv8o5" path="res://3D models/hamster png.glb" id="3_tpwgc"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ftygx"]
 resource_name = "Material.003"
@@ -227,12 +228,12 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_2521q")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_xrivr"]
-size = Vector3(0.385437, 0.30786133, 0.14257813)
-
 [sub_resource type="LabelSettings" id="LabelSettings_xrivr"]
 font_size = 40
 font_color = Color(0.99607843, 0.21960784, 0.40392157, 1)
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o4tx0"]
+radius = 0.13049316
+height = 0.26098633
 
 [node name="hamster" type="CharacterBody3D" unique_id=1051102226]
 collision_layer = 2
@@ -241,25 +242,32 @@ jump_counter_velocity = 2
 
 [node name="modelo" type="Node3D" parent="." unique_id=364407617]
 
+[node name="hamster png" parent="modelo" unique_id=1921992084 instance=ExtResource("3_tpwgc")]
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 0.0006605722, 0.00071225315, -0.010209851)
+
 [node name="base" type="MeshInstance3D" parent="modelo" unique_id=882870720]
 transform = Transform3D(0.19816, 0, 0, 0, 0.16083999, 0, 0, 0, 0.06764, 0, 0.17094842, 0)
+visible = false
 mesh = SubResource("ArrayMesh_qftsn")
 
 [node name="door" type="MeshInstance3D" parent="modelo" unique_id=1995410217]
 transform = Transform3D(0.19672, 0, 0, 0, 0.16163999, 0, 0, 0, 0.06796, 0, 0.17094842, 0)
+visible = false
 mesh = SubResource("ArrayMesh_4xk2c")
 
 [node name="brostemp" type="MeshInstance3D" parent="modelo" unique_id=1765060643]
 transform = Transform3D(0.04, 0, 0, 0, -1.7484555e-09, -0.04, 0, 0.04, -1.7484555e-09, 0, 0.17094842, 0)
+visible = false
 mesh = SubResource("ArrayMesh_wvi61")
 
 [node name="texto" type="MeshInstance3D" parent="modelo" unique_id=1507149105]
 transform = Transform3D(0.0042815763, 0, 0, 0, -1.8715365e-10, -0.0023770297, 0, 0.0042815763, -1.03903275e-10, 0, 0.17094842, 0)
+visible = false
 mesh = SubResource("ArrayMesh_6ocfb")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1259633696]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17094842, 0)
-shape = SubResource("BoxShape3D_xrivr")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=61016117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13206482, 0)
+shape = SubResource("CapsuleShape3D_o4tx0")
 
 [node name="camera pivoty" type="Node3D" parent="." unique_id=407342679]
 

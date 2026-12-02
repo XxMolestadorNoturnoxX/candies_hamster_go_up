@@ -76,16 +76,19 @@ func _physics_process(delta: float) -> void:
 			jump()
 		else:
 			jump_grace_time.start()
-	var input_dir=Input.get_vector("right", "left", "back", "front")
+	input_dir = Input.get_vector("right", "left", "back", "front")
 	input_dir = input_dir.rotated(-controllah_pivot.rotation.y) ##applying pivot
 	var direction=(transform.basis*Vector3(input_dir.x,0,input_dir.y)).normalized()
 	
 	if direction:
-		target_character_rotation_y=(Input.get_action_strength("left")-Input.get_action_strength("right"))
-		if Input.is_action_pressed("back") or Input.is_action_pressed("front"):
-			target_character_rotation_y*=0.5
+		target_character_rotation_y=(Input.get_action_strength("left")-Input.get_action_strength("right"))*2
 		target_character_rotation_y=deg_to_rad(target_character_rotation_y*30)
 		target_character_rotation_y += controllah_pivot.rotation.y    ##applying pivot
+		
+		if Input.is_action_pressed("back"):
+			#target_character_rotation_y*=0.5
+			target_character_rotation_y+=PI
+		
 		modelo.rotation.y=lerp_angle(modelo.rotation.y,target_character_rotation_y,rotation_speed)
 		
 		velocity.x=direction.x*speed

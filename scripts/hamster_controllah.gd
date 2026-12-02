@@ -21,7 +21,7 @@ var jumped: bool
 @export var rotation_speed := 0.1
 @export var gravity:=30
 @export var jump_velocity:=10
-@export var jump_counter_velocity:=3
+@export var jump_counter_velocity:=1.5
 @export var max_vertical_camera_angle:=69
 @export var max_falling_speed: float = 25
 var input_dir:Vector2=Vector2.ZERO

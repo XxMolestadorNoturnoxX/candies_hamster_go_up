@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b3vsakvjuwfxn"]
+
+[ext_resource type="Script" uid="uid://bax6ydg45uhoq" path="res://scripts/candy.gd" id="1_unhbl"]
+[ext_resource type="PackedScene" uid="uid://cvjh7f2a1awn3" path="res://3D models/pirulito_bola.tscn" id="2_v72dg"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_o4tx0"]
+radius = 0.3479537
+
+[node name="candy" type="Node3D" unique_id=567993643]
+script = ExtResource("1_unhbl")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1379669500]
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1803385204]
+shape = SubResource("SphereShape3D_o4tx0")
+
+[node name="modelo" type="Node3D" parent="." unique_id=383040191]
+
+[node name="pirulito_bola" parent="modelo" unique_id=846155919 instance=ExtResource("2_v72dg")]
+transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.12, -0.0044189095, -0.20324549, 0.20832467)
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

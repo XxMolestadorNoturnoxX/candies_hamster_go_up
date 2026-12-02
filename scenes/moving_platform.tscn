@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dwpr01x01x246"]
+
+[ext_resource type="Script" uid="uid://d2a6tg5vr80vt" path="res://scripts/moving_object.gd" id="1_ms375"]
+
+[node name="Node3D" type="StaticBody3D" unique_id=962122460]
+script = ExtResource("1_ms375")

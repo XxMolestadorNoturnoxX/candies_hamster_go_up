@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ciki4q137urrf" path="res://scenes/hamster.tscn" id="2_rooo4"]
 [ext_resource type="PackedScene" uid="uid://b0l5cuad1kbxp" path="res://3D models/cudo.tscn" id="3_fitad"]
 [ext_resource type="PackedScene" uid="uid://bwmkj4qlutj4" path="res://3D models/osso.tscn" id="4_rgy3g"]
+[ext_resource type="PackedScene" uid="uid://b3vsakvjuwfxn" path="res://scenes/candy.tscn" id="5_58pel"]
 [ext_resource type="PackedScene" uid="uid://cc6cfs7ac2h8o" path="res://scenes/checkpoint.tscn" id="5_rgy3g"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fitad"]
@@ -26,6 +27,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.389091, -1.9274158, -1.2676
 
 [node name="hamster" parent="." unique_id=1051102226 instance=ExtResource("2_rooo4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003798604, 0, -0.0552665)
+speed = 6
 
 [node name="Node3D" type="Node3D" parent="." unique_id=2102499520]
 
@@ -43,6 +45,9 @@ shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1670913753]
 environment = SubResource("Environment_rgy3g")
+
+[node name="candy" parent="Environment" unique_id=567993643 instance=ExtResource("5_58pel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29907942, -0.3260945, -3.7783813)
 
 [node name="checkpoint" parent="." unique_id=118937279 instance=ExtResource("5_rgy3g")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00041019917, -0.8177842, -0.034347177)

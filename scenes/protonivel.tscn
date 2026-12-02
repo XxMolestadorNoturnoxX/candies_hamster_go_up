@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cnvo78m3lh62l"]
 
 [ext_resource type="PackedScene" uid="uid://ciki4q137urrf" path="res://scenes/hamster.tscn" id="1_7k388"]
+[ext_resource type="PackedScene" uid="uid://y02fow7qg7ql" path="res://scenes/hamster physics.tscn" id="2_7k388"]
 [ext_resource type="PackedScene" uid="uid://cc6cfs7ac2h8o" path="res://scenes/checkpoint.tscn" id="2_xvypc"]
 [ext_resource type="PackedScene" uid="uid://c5tbs4acd00nt" path="res://3D models/bolo.tscn" id="3_vlmi0"]
 [ext_resource type="PackedScene" uid="uid://b8wew5q2o3sot" path="res://3D models/cavalo.tscn" id="4_moim8"]
@@ -21,8 +22,8 @@
 [ext_resource type="PackedScene" uid="uid://cik4t6cxb0n82" path="res://3D models/war_drobe.tscn" id="19_m3qj6"]
 [ext_resource type="PackedScene" uid="uid://cdpsxiwlqimyg" path="res://3D models/xair.tscn" id="20_8tol0"]
 [ext_resource type="PackedScene" uid="uid://c8l4u0oivja4c" path="res://3D models/xest.tscn" id="21_ph87a"]
-[ext_resource type="Texture2D" uid="uid://d1gw6ktuogu57" path="res://imagens/ceis/skybox cores.jpg" id="22_pm63b"]
-[ext_resource type="Script" uid="uid://cmklc08n4qks3" path="res://scripts/area_3d.gd" id="23_qqgal"]
+[ext_resource type="Texture2D" uid="uid://ohrx8n2icaee" path="res://imagens/ceis/Epic_GloriousPink_edited_boooom3.png" id="22_pm63b"]
+[ext_resource type="PackedScene" uid="uid://cs048jeidahd6" path="res://scenes/win_area.tscn" id="23_pm63b"]
 [ext_resource type="PackedScene" uid="uid://b3vsakvjuwfxn" path="res://scenes/candy.tscn" id="25_bbmpn"]
 [ext_resource type="Shader" uid="uid://d3bn272fwpbaq" path="res://scripts/hsl.gdshader" id="26_i2ygh"]
 [ext_resource type="PackedScene" uid="uid://clewt1xhbb1a5" path="res://scenes/unicornio.tscn" id="27_4t7w4"]
@@ -37,10 +38,8 @@ sky_material = SubResource("PanoramaSkyMaterial_hj8k2")
 background_mode = 2
 sky = SubResource("Sky_d8mrn")
 tonemap_mode = 2
+tonemap_exposure = 0.85
 glow_enabled = true
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_xrivr"]
-size = Vector3(9.948975, 5.628784, 10.137939)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o4tx0"]
 shader = ExtResource("26_i2ygh")
@@ -54,9 +53,7 @@ font_color = Color(0.99607843, 0.21960784, 0.40392157, 1)
 
 [node name="hamster" parent="." unique_id=1051102226 instance=ExtResource("1_7k388")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8948198, -0.9875818)
-speed = 7
-gravity = 27
-jump_velocity = 15
+hamster_physics = ExtResource("2_7k388")
 
 [node name="checkpoints" type="Node3D" parent="." unique_id=579724778]
 
@@ -147,14 +144,10 @@ environment = SubResource("Environment_p7hu7")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=582890648]
 
-[node name="Area3D" type="Area3D" parent="." unique_id=1999786852]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5856, 0, 51.591507)
-collision_mask = 3
-script = ExtResource("23_qqgal")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2127157210]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6986084, 2.314392, 1.6417236)
-shape = SubResource("BoxShape3D_xrivr")
+[node name="win_area" parent="." unique_id=724903007 node_paths=PackedStringArray("win_screen") instance=ExtResource("23_pm63b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1788998, -32.063164, 6.173279)
+visible = false
+win_screen = NodePath("../CanvasLayer/Control")
 
 [node name="candies" type="Node3D" parent="." unique_id=1005540685]
 
@@ -251,4 +244,4 @@ label_settings = SubResource("LabelSettings_xrivr")
 [node name="unicornio" parent="." unique_id=1895949730 instance=ExtResource("27_4t7w4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.187862, 0, 50.297264)
 
-[connection signal="body_entered" from="Area3D" to="hamster" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="win_area" to="hamster" method="_on_area_3d_body_entered"]

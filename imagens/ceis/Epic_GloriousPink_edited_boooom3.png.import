@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jpmr1c8e2rjc"
-path.s3tc="res://.godot/imported/Panorama_Sky_07-512x512.png-1c9e42eeb72d07ad0e42b75277ae2fa9.s3tc.ctex"
+uid="uid://ohrx8n2icaee"
+path.s3tc="res://.godot/imported/Epic_GloriousPink_edited_boooom3.png-f513dcf9fe6a946bc325aeaa4dcede44.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://imagens/ceis/Panorama_Sky_07-512x512.png"
-dest_files=["res://.godot/imported/Panorama_Sky_07-512x512.png-1c9e42eeb72d07ad0e42b75277ae2fa9.s3tc.ctex"]
+source_file="res://imagens/ceis/Epic_GloriousPink_edited_boooom3.png"
+dest_files=["res://.godot/imported/Epic_GloriousPink_edited_boooom3.png-f513dcf9fe6a946bc325aeaa4dcede44.s3tc.ctex"]
 
 [params]
 

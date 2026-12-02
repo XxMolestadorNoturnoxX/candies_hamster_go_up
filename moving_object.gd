@@ -10,7 +10,7 @@ var index := 0
 func _physics_process(delta: float) -> void:
 	var marker = markers[index]
 	var direction: Vector3 = (marker.position - position).normalized()
-	var position += speed.get(index) * direction * delta * stopper
+	position += speed.get(index) * direction * delta * stopper
 	if position == marker.position:
 		index += steps
 		if index == 0:

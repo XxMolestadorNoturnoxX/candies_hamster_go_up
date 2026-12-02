@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://i137tef27jn0" path="res://scripts/hamster_controllah.gd" id="1_apgft"]
 [ext_resource type="Script" uid="uid://b873klyi5xfv4" path="res://scripts/dummy_camera.gd" id="2_apgft"]
 [ext_resource type="PackedScene" uid="uid://btcyw2ppxv8o5" path="res://3D models/hamster png.glb" id="3_tpwgc"]
+[ext_resource type="Script" uid="uid://cwiq4symi6x06" path="res://scripts/label.gd" id="4_7vfxu"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ftygx"]
 resource_name = "Material.003"
@@ -322,6 +323,7 @@ grow_vertical = 0
 text = "press R to Restart"
 label_settings = SubResource("LabelSettings_xrivr")
 vertical_alignment = 1
+script = ExtResource("4_7vfxu")
 
 [connection signal="timeout" from="Timers/fallingDeathTime" to="." method="_on_falling_death_time_timeout"]
 [connection signal="timeout" from="Timers/funnyFallTime" to="." method="_on_funny_fall_time_timeout"]

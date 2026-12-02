@@ -114,6 +114,7 @@ func respawn():
 	##TODO fazer spawnar olhando pro lugar certo
 	dummy_camera.disable_pos = false
 	$CanvasLayer.hide()
+	funny_fall_time.stop()
 
 func _on_falling_death_time_timeout() -> void:
 	funny_fall()

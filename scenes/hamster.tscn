@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://i137tef27jn0" path="res://scripts/hamster_controllah.gd" id="1_apgft"]
 [ext_resource type="Script" uid="uid://b873klyi5xfv4" path="res://scripts/dummy_camera.gd" id="2_apgft"]
+[ext_resource type="Script" uid="uid://cwiq4symi6x06" path="res://scripts/label.gd" id="3_tpwgc"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ftygx"]
 resource_name = "Material.003"
@@ -229,6 +230,10 @@ shadow_mesh = SubResource("ArrayMesh_2521q")
 [sub_resource type="BoxShape3D" id="BoxShape3D_xrivr"]
 size = Vector3(0.385437, 0.30786133, 0.14257813)
 
+[sub_resource type="LabelSettings" id="LabelSettings_xrivr"]
+font_size = 40
+font_color = Color(0.99607843, 0.21960784, 0.40392157, 1)
+
 [node name="hamster" type="CharacterBody3D" unique_id=1051102226]
 collision_layer = 2
 script = ExtResource("1_apgft")
@@ -269,21 +274,45 @@ script = ExtResource("2_apgft")
 
 [node name="controllah pivot" type="Node3D" parent="." unique_id=66579550]
 
-[node name="coyoteTime" type="Timer" parent="." unique_id=1574348635]
+[node name="Timers" type="Node" parent="." unique_id=889280613]
+
+[node name="coyoteTime" type="Timer" parent="Timers" unique_id=1574348635]
 wait_time = 0.169
 one_shot = true
 
-[node name="jumpGraceTime" type="Timer" parent="." unique_id=1837896422]
+[node name="jumpGraceTime" type="Timer" parent="Timers" unique_id=1837896422]
 wait_time = 0.169
 one_shot = true
 
-[node name="fallingDeathTime" type="Timer" parent="." unique_id=1146278013]
+[node name="fallingDeathTime" type="Timer" parent="Timers" unique_id=1146278013]
 wait_time = 3.0
 one_shot = true
 
-[node name="funnyFallTime" type="Timer" parent="." unique_id=956022693]
+[node name="funnyFallTime" type="Timer" parent="Timers" unique_id=956022693]
 wait_time = 10.0
 one_shot = true
 
-[connection signal="timeout" from="fallingDeathTime" to="." method="_on_falling_death_time_timeout"]
-[connection signal="timeout" from="funnyFallTime" to="." method="_on_funny_fall_time_timeout"]
+[node name="showPressR" type="Timer" parent="Timers" unique_id=17078441]
+wait_time = 2.05
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1093306129]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=300875982]
+anchors_preset = -1
+anchor_left = 0.36200002
+anchor_top = 0.5
+anchor_right = 0.648
+anchor_bottom = 1.2
+offset_left = -12.024017
+offset_top = 293.624
+offset_right = 0.5040283
+grow_horizontal = 2
+grow_vertical = 0
+text = "press R to Restart"
+label_settings = SubResource("LabelSettings_xrivr")
+vertical_alignment = 1
+script = ExtResource("3_tpwgc")
+
+[connection signal="timeout" from="Timers/fallingDeathTime" to="." method="_on_falling_death_time_timeout"]
+[connection signal="timeout" from="Timers/funnyFallTime" to="." method="_on_funny_fall_time_timeout"]
+[connection signal="timeout" from="Timers/showPressR" to="." method="_on_show_press_r_timeout"]

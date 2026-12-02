@@ -7,10 +7,10 @@ class_name Hamster
 @onready var modelo: Node3D = $modelo
 #@onready var animation_player: AnimationPlayer = $modelo/AnimationPlayer
 @onready var controllah_pivot: Node3D = $"controllah pivot"
-@onready var coyote_time: Timer = $coyoteTime
-@onready var jump_grace_time: Timer = $jumpGraceTime
-@onready var falling_death_time: Timer = $fallingDeathTime
-@onready var funny_fall_time: Timer = $funnyFallTime
+@onready var coyote_time: Timer = $Timers/coyoteTime
+@onready var jump_grace_time: Timer = $Timers/jumpGraceTime
+@onready var falling_death_time: Timer = $Timers/fallingDeathTime
+@onready var funny_fall_time: Timer = $Timers/funnyFallTime
 @onready var dummy_camera: Node3D = $"camera pivoty/camera pivotx/SpringArm3D/dummy_camera"
 
 var isFloored: bool
@@ -110,7 +110,7 @@ func respawn():
 	#rotation = currentCheckpoint.rotation
 	##TODO fazer spawnar olhando pro lugar certo
 	dummy_camera.disable_pos = false
-
+	$CanvasLayer.hide()
 
 func _on_falling_death_time_timeout() -> void:
 	funny_fall()
@@ -121,7 +121,10 @@ func funny_fall():
 
 func _on_funny_fall_time_timeout() -> void:
 	respawn()
-
+	
+func _on_show_press_r_timeout() -> void:
+	$CanvasLayer.show()
+	
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	$"../../CanvasLayer".show()

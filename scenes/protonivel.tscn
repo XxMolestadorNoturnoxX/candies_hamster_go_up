@@ -1,0 +1,254 @@
+[gd_scene format=3 uid="uid://cnvo78m3lh62l"]
+
+[ext_resource type="PackedScene" uid="uid://ciki4q137urrf" path="res://scenes/hamster.tscn" id="1_7k388"]
+[ext_resource type="PackedScene" uid="uid://cc6cfs7ac2h8o" path="res://scenes/checkpoint.tscn" id="2_xvypc"]
+[ext_resource type="PackedScene" uid="uid://c5tbs4acd00nt" path="res://3D models/bolo.tscn" id="3_vlmi0"]
+[ext_resource type="PackedScene" uid="uid://b8wew5q2o3sot" path="res://3D models/cavalo.tscn" id="4_moim8"]
+[ext_resource type="PackedScene" uid="uid://b0l5cuad1kbxp" path="res://3D models/cudo.tscn" id="5_knbnu"]
+[ext_resource type="PackedScene" uid="uid://cxji8h73bqtk0" path="res://3D models/dardo.tscn" id="6_xeapw"]
+[ext_resource type="PackedScene" uid="uid://bkjey40ajynvn" path="res://3D models/enem.tscn" id="7_4s5yr"]
+[ext_resource type="PackedScene" uid="uid://dwr80qc2nl813" path="res://3D models/espadaasta.tscn" id="8_qxcxy"]
+[ext_resource type="PackedScene" uid="uid://cat0v5cm8lkrq" path="res://3D models/grenada.tscn" id="9_ki2iu"]
+[ext_resource type="PackedScene" uid="uid://dj8dj4creyohm" path="res://3D models/jinwoodagger_(2).tscn" id="10_6ox6q"]
+[ext_resource type="PackedScene" uid="uid://bwq3p8v3sppy" path="res://3D models/maquinadelavar.tscn" id="11_jb27i"]
+[ext_resource type="PackedScene" uid="uid://b83y7v5qibl18" path="res://3D models/marreta.tscn" id="12_l0d3u"]
+[ext_resource type="PackedScene" uid="uid://bwmkj4qlutj4" path="res://3D models/osso.tscn" id="13_5g10l"]
+[ext_resource type="PackedScene" uid="uid://cm2aue8v7ya6a" path="res://3D models/picole.tscn" id="14_l32n0"]
+[ext_resource type="PackedScene" uid="uid://st0cdj1k75lt" path="res://3D models/pie.tscn" id="15_nxbuu"]
+[ext_resource type="PackedScene" uid="uid://cvjh7f2a1awn3" path="res://3D models/pirulito_bola.tscn" id="16_gtq6r"]
+[ext_resource type="PackedScene" uid="uid://eurusen7hwwf" path="res://3D models/pudim.tscn" id="17_lo58v"]
+[ext_resource type="PackedScene" uid="uid://1bg2pa6wi75p" path="res://3D models/rose_sword.tscn" id="18_kqeiu"]
+[ext_resource type="PackedScene" uid="uid://cik4t6cxb0n82" path="res://3D models/war_drobe.tscn" id="19_m3qj6"]
+[ext_resource type="PackedScene" uid="uid://cdpsxiwlqimyg" path="res://3D models/xair.tscn" id="20_8tol0"]
+[ext_resource type="PackedScene" uid="uid://c8l4u0oivja4c" path="res://3D models/xest.tscn" id="21_ph87a"]
+[ext_resource type="Texture2D" uid="uid://d1gw6ktuogu57" path="res://imagens/ceis/skybox cores.jpg" id="22_pm63b"]
+[ext_resource type="Script" uid="uid://cmklc08n4qks3" path="res://scripts/area_3d.gd" id="23_qqgal"]
+[ext_resource type="PackedScene" uid="uid://b3vsakvjuwfxn" path="res://scenes/candy.tscn" id="25_bbmpn"]
+[ext_resource type="Shader" uid="uid://d3bn272fwpbaq" path="res://scripts/hsl.gdshader" id="26_i2ygh"]
+[ext_resource type="PackedScene" uid="uid://clewt1xhbb1a5" path="res://scenes/unicornio.tscn" id="27_4t7w4"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_hj8k2"]
+panorama = ExtResource("22_pm63b")
+
+[sub_resource type="Sky" id="Sky_d8mrn"]
+sky_material = SubResource("PanoramaSkyMaterial_hj8k2")
+
+[sub_resource type="Environment" id="Environment_p7hu7"]
+background_mode = 2
+sky = SubResource("Sky_d8mrn")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xrivr"]
+size = Vector3(9.948975, 5.628784, 10.137939)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o4tx0"]
+shader = ExtResource("26_i2ygh")
+shader_parameter/saturation = 0.20400000969
+
+[sub_resource type="LabelSettings" id="LabelSettings_xrivr"]
+font_size = 32
+font_color = Color(0.99607843, 0.21960784, 0.40392157, 1)
+
+[node name="protonivel" type="Node3D" unique_id=1944153853]
+
+[node name="hamster" parent="." unique_id=1051102226 instance=ExtResource("1_7k388")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8948198, -0.9875818)
+speed = 7
+gravity = 27
+jump_velocity = 15
+
+[node name="checkpoints" type="Node3D" parent="." unique_id=579724778]
+
+[node name="checkpoint" parent="checkpoints" unique_id=118937279 instance=ExtResource("2_xvypc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46248925, -0.6979945, -1.118196)
+
+[node name="checkpoint2" parent="checkpoints" unique_id=1555110261 instance=ExtResource("2_xvypc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.599312, 4.813063, 7.5805855)
+
+[node name="coisas" type="Node3D" parent="." unique_id=809671687]
+
+[node name="bolo" parent="coisas" unique_id=295728984 instance=ExtResource("3_vlmi0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.153702, 4.2513666, 6.346832)
+
+[node name="cavalo" parent="coisas" unique_id=1454447384 instance=ExtResource("4_moim8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.212559, 0, 52.467186)
+
+[node name="sfsdfg2" parent="coisas" unique_id=797306801 instance=ExtResource("5_knbnu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.277321, 1.368082, -1.5414853)
+
+[node name="dardo" parent="coisas" unique_id=1400289670 instance=ExtResource("6_xeapw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.135111, -4.0741825, 10.0473)
+
+[node name="enem" parent="coisas" unique_id=996518461 instance=ExtResource("7_4s5yr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3708115, -5.217437, 8.9093485)
+
+[node name="espadaasta" parent="coisas" unique_id=1075843912 instance=ExtResource("8_qxcxy")]
+transform = Transform3D(0.5333245, -0.8433685, 0.0655331, 0.8451853, 0.53447336, 0, -0.035025697, 0.055387612, 0.9978504, 5.8918715, 3.33673, 8.221783)
+
+[node name="grenada" parent="coisas" unique_id=678353024 instance=ExtResource("9_ki2iu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.98283243, 4.960497, 8.864268)
+
+[node name="jinwoodagger (2)" parent="coisas" unique_id=1799078974 instance=ExtResource("10_6ox6q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.455192, 6.8830624, 0)
+
+[node name="maquinadelavar" parent="coisas" unique_id=1504130674 instance=ExtResource("11_jb27i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.636869, 0, 29.397774)
+
+[node name="marreta" parent="coisas" unique_id=2138413517 instance=ExtResource("12_l0d3u")]
+transform = Transform3D(-0.09935524, 0.011336038, -0.00017528463, 0, -0.0015460752, -0.09998804, -0.011337392, -0.09934336, 0.0015361067, 25.045082, 5.8056145, 5.5927258)
+
+[node name="osso" parent="coisas" unique_id=783294541 instance=ExtResource("13_5g10l")]
+transform = Transform3D(1, 0, 0, 0, -0.12845324, -0.99171555, 0, 0.99171555, -0.12845324, -10.408891, -10.017454, 36.84395)
+
+[node name="picole" parent="coisas" unique_id=282615235 instance=ExtResource("14_l32n0")]
+
+[node name="pie" parent="coisas" unique_id=2053923345 instance=ExtResource("15_nxbuu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8768725, 6.7247705, 8.96486)
+
+[node name="pirulito_bola" parent="coisas" unique_id=846155919 instance=ExtResource("16_gtq6r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.183172, 0, 4.795555)
+
+[node name="pudim" parent="coisas" unique_id=465074470 instance=ExtResource("17_lo58v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.223555, -2.3364592, 19.690884)
+
+[node name="rose_sword" parent="coisas" unique_id=195921518 instance=ExtResource("18_kqeiu")]
+
+[node name="war drobe" parent="coisas" unique_id=191953300 instance=ExtResource("19_m3qj6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.1096, 2.4992738, 5.5104094)
+
+[node name="xair" parent="coisas" unique_id=1710650153 instance=ExtResource("20_8tol0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.1933398, 0)
+
+[node name="xest" parent="coisas" unique_id=1555384313 instance=ExtResource("21_ph87a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0298805, -2.1986153, 0)
+
+[node name="sfsdfg" parent="coisas" unique_id=942858926 instance=ExtResource("5_knbnu")]
+transform = Transform3D(-0.45614552, -0.8899052, 0, 0.8899052, -0.45614552, 0, 0, 0, 1, 14.495217, 6.5627813, 9.456258)
+
+[node name="Environment" type="Node3D" parent="." unique_id=993701703]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=100441175]
+transform = Transform3D(-0.866023, -0.43301603, 0.25000092, 0, 0.4999981, 0.866027, -0.50000304, 0.74999905, -0.43301046, 0, 46.7243, -24.7815)
+light_energy = 0.5
+light_indirect_energy = 0.5
+light_volumetric_fog_energy = 0.5
+light_specular = 0.3
+light_cull_mask = 4294966275
+shadow_enabled = true
+shadow_bias = 1.585
+shadow_blur = 9.045
+shadow_caster_mask = 4294966273
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 25.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=97161839]
+environment = SubResource("Environment_p7hu7")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=582890648]
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1999786852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5856, 0, 51.591507)
+collision_mask = 3
+script = ExtResource("23_qqgal")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2127157210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6986084, 2.314392, 1.6417236)
+shape = SubResource("BoxShape3D_xrivr")
+
+[node name="candies" type="Node3D" parent="." unique_id=1005540685]
+
+[node name="candy7" parent="candies" unique_id=567993643 instance=ExtResource("25_bbmpn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.130857, 2.8748162, -1.4852986)
+
+[node name="candy8" parent="candies" unique_id=1143553439 instance=ExtResource("25_bbmpn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.073395, 4.480714, 3.7891977)
+
+[node name="candy9" parent="candies" unique_id=2111940462 instance=ExtResource("25_bbmpn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.707823, 9.170979, 3.8616173)
+
+[node name="candy" parent="candies" unique_id=2058288495 instance=ExtResource("25_bbmpn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.676709, 4.4124856, 3.911307)
+
+[node name="candy2" parent="candies" unique_id=1673850671 instance=ExtResource("25_bbmpn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.960931, 4.4439373, 3.305114)
+
+[node name="candy3" parent="candies" unique_id=1419796840 instance=ExtResource("25_bbmpn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7713633, -4.763436, 9.224085)
+
+[node name="candy4" parent="candies" unique_id=373271779 instance=ExtResource("25_bbmpn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.767849, 2.3097904, 27.88676)
+
+[node name="candy5" parent="candies" unique_id=1535121797 instance=ExtResource("25_bbmpn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.243326, 0.5359404, 36.63335)
+
+[node name="candy6" parent="candies" unique_id=1894820136 instance=ExtResource("25_bbmpn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9947238, 2.790406, 0.024125576)
+
+[node name="shader" type="CanvasLayer" parent="." unique_id=716819973]
+
+[node name="ColorRect" type="ColorRect" parent="shader" unique_id=758094646 groups=["shader_dessat"]]
+z_index = -1
+material = SubResource("ShaderMaterial_o4tx0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=820379047]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1809127283]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1140.0
+offset_bottom = 629.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="CanvasLayer/Control" unique_id=1831930743]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.344
+anchor_top = 0.606
+anchor_right = 0.688
+anchor_bottom = 0.83800006
+offset_left = 173.84
+offset_top = -70.67401
+offset_right = -210.32
+offset_bottom = -208.60205
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 8
+text = "kys"
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control" unique_id=541080153]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1.540184e-06, 0.39762858, 0.4837091, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=526864312]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.65500003
+anchor_right = 0.642
+anchor_bottom = 0.74700004
+offset_left = -533.0
+offset_top = -140.99503
+offset_right = 453.12
+offset_bottom = -110.86304
+grow_horizontal = 2
+grow_vertical = 2
+text = "CONGARTES YOU WON!!!!!!!!!!!!!!!!!!!!!!!!!!!! WOOOOOWWWWWWWWWW"
+label_settings = SubResource("LabelSettings_xrivr")
+
+[node name="unicornio" parent="." unique_id=1895949730 instance=ExtResource("27_4t7w4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.187862, 0, 50.297264)
+
+[connection signal="body_entered" from="Area3D" to="hamster" method="_on_area_3d_body_entered"]

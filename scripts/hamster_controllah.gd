@@ -13,6 +13,7 @@ class_name Hamster
 @onready var funny_fall_time: Timer = $Timers/funnyFallTime
 @onready var show_press_r: Timer = $Timers/showPressR
 @onready var dummy_camera: Node3D = $"camera pivoty/camera pivotx/SpringArm3D/dummy_camera"
+@onready var start_auto_turn_time: Timer = $Timers/startAutoTurn
 var isFloored: bool
 var jumped: bool
 
@@ -31,26 +32,32 @@ var target_character_rotation_y:float=0.0
 var currentCheckpoint: Marker3D
 var candies: int
 
+var isDead: bool
+var autoTurn: bool
+
+@export var pauseScreen: Control
+
 func _ready() -> void:
 	Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
+		autoTurn = false
+		start_auto_turn_time.start()
 		#rotate_y(deg_to_rad(-event.relative.x*sens))
 		var mouseAngleRad = Vector2(deg_to_rad(event.relative.y*sens), deg_to_rad(-event.relative.x*sens))
 		camera_pivoty.rotate_y(mouseAngleRad.y)
 		controllah_pivot.rotate_y(mouseAngleRad.y)
 		camera_pivotx.rotate_x(mouseAngleRad.x)
-		#var rotationn := Basis.from_euler(Vector3(deg_to_rad(-event.relative.x), deg_to_rad(event.relative.y), 0.0)) # default order is YXZ, see docs
-		#camera_pivot.basis *= rotationn
 		var mvca = max_vertical_camera_angle
 		camera_pivotx.rotation.x=clamp(camera_pivotx.rotation.x,deg_to_rad(-mvca),deg_to_rad(mvca))
 	if Input.is_action_pressed("respawn"):
 		respawn()
 	if Input.is_action_just_pressed("pause"):
-		$CanvasLayer/menu.show()
+		pauseScreen.show()
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		get_tree().paused = true
+
 
 
 func _physics_process(delta: float) -> void:
@@ -59,7 +66,7 @@ func _physics_process(delta: float) -> void:
 		if isFloored:
 			isFloored = false
 			coyote_time.start()
-		if falling_death_time.is_stopped():
+		if falling_death_time.is_stopped() and not isDead:
 			falling_death_time.start()
 	else:
 		if not isFloored:
@@ -117,12 +124,14 @@ func respawn():
 	#rotation = currentCheckpoint.rotation
 	##TODO fazer spawnar olhando pro lugar certo
 	dummy_camera.disable_pos = false
-	$CanvasLayer/label.hide()
 	funny_fall_time.stop()
+	isDead = false
+	$"CanvasLayer/Control/press r".hide()
 
 func _on_falling_death_time_timeout() -> void:
 	funny_fall()
 	show_press_r.start()
+	isDead = true
 	
 
 func funny_fall():
@@ -133,9 +142,10 @@ func _on_funny_fall_time_timeout() -> void:
 	respawn()
 	
 func _on_show_press_r_timeout() -> void:
-	$CanvasLayer/label.show()
-	$CanvasLayer/Label.start()
+	$"CanvasLayer/Control/press r".show()
+	$"CanvasLayer/Control/press r".start()
 	
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
-	$"../../CanvasLayer".show()
+	$"../CanvasLayer/Control".show()
+	##TODO atenção, vai quebrar no jogo final

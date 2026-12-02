@@ -1,21 +1,28 @@
 extends Label
 
-
+var goin_up: bool
+var arrival_posy: float
+@export var offset: float
+var isBobbin: bool
 
 func start():
-	anchor_bottom = 1.2
+	get_parent().anchor_bottom = 1.1
+	print("lets fucking")
 	var arrival_tween := create_tween()
 	arrival_tween.set_trans(Tween.TRANS_CUBIC)
-	await arrival_tween.tween_property(self, "anchor_bottom", 0.45, 2).finished
+	await arrival_tween.tween_property(get_parent(), "anchor_bottom", 0.45, 2).finished
 	arrival_tween.kill()
-	animation()
+	arrival_posy = position.y
+	print("see")
+	$AnimationPlayer.play("move press r")
+	isBobbin = true
+
+func _process(delta: float) -> void:
+	if not visible:
+		$AnimationPlayer.stop()
+		isBobbin = false
 	
+	if isBobbin:
+		position.y = arrival_posy + offset
+		print("arrivalposy = ", arrival_posy)
 	
-	
-func animation():
-	var tween = create_tween().set_trans(Tween.TRANS_SINE).set_loops()
-	if visible:
-		await tween.tween_property(self, "anchor_bottom", 0.55, 2).finished
-		await tween.tween_property(self, "anchor_bottom", 0.45, 2).finished
-	else:
-		tween.kill()

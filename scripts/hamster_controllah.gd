@@ -11,8 +11,8 @@ class_name Hamster
 @onready var jump_grace_time: Timer = $Timers/jumpGraceTime
 @onready var falling_death_time: Timer = $Timers/fallingDeathTime
 @onready var funny_fall_time: Timer = $Timers/funnyFallTime
+@onready var show_press_r: Timer = $Timers/showPressR
 @onready var dummy_camera: Node3D = $"camera pivoty/camera pivotx/SpringArm3D/dummy_camera"
-
 var isFloored: bool
 var jumped: bool
 
@@ -114,6 +114,8 @@ func respawn():
 
 func _on_falling_death_time_timeout() -> void:
 	funny_fall()
+	show_press_r.start()
+	
 
 func funny_fall():
 	dummy_camera.disable_pos = true
@@ -124,6 +126,7 @@ func _on_funny_fall_time_timeout() -> void:
 	
 func _on_show_press_r_timeout() -> void:
 	$CanvasLayer.show()
+	$CanvasLayer/Label.start()
 	
 
 func _on_area_3d_body_entered(body: Node3D) -> void:

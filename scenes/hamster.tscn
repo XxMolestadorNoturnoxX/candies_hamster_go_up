@@ -294,13 +294,15 @@ one_shot = true
 
 [node name="showPressR" type="Timer" parent="Timers" unique_id=17078441]
 wait_time = 2.05
+one_shot = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1093306129]
+visible = false
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=300875982]
 anchors_preset = -1
 anchor_left = 0.36200002
-anchor_top = 0.5
+anchor_top = 0.45
 anchor_right = 0.648
 anchor_bottom = 1.2
 offset_left = -12.024017

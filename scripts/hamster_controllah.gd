@@ -47,6 +47,10 @@ func _input(event: InputEvent) -> void:
 		camera_pivotx.rotation.x=clamp(camera_pivotx.rotation.x,deg_to_rad(-mvca),deg_to_rad(mvca))
 	if Input.is_action_pressed("respawn"):
 		respawn()
+	if Input.is_action_just_pressed("pause"):
+		$CanvasLayer/menu.show()
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		get_tree().paused = true
 
 
 func _physics_process(delta: float) -> void:
@@ -113,7 +117,7 @@ func respawn():
 	#rotation = currentCheckpoint.rotation
 	##TODO fazer spawnar olhando pro lugar certo
 	dummy_camera.disable_pos = false
-	$CanvasLayer.hide()
+	$CanvasLayer/label.hide()
 	funny_fall_time.stop()
 
 func _on_falling_death_time_timeout() -> void:
@@ -129,7 +133,7 @@ func _on_funny_fall_time_timeout() -> void:
 	respawn()
 	
 func _on_show_press_r_timeout() -> void:
-	$CanvasLayer.show()
+	$CanvasLayer/label.show()
 	$CanvasLayer/Label.start()
 	
 

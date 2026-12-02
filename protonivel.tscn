@@ -23,7 +23,6 @@
 [ext_resource type="PackedScene" uid="uid://b3vsakvjuwfxn" path="res://scenes/candy.tscn" id="20_lblds"]
 [ext_resource type="Script" uid="uid://cmklc08n4qks3" path="res://area_3d.gd" id="21_p7hu7"]
 [ext_resource type="PackedScene" uid="uid://cc6cfs7ac2h8o" path="res://scenes/checkpoint.tscn" id="23_h16e2"]
-[ext_resource type="PackedScene" uid="uid://dgwlf6oqh2xjo" path="res://pause.tscn" id="23_k6yw3"]
 [ext_resource type="Shader" uid="uid://d3bn272fwpbaq" path="res://hsl.gdshader" id="24_h16e2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4cl4w"]
@@ -197,8 +196,6 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "CONGARTES YOU WON!!!!!!!!!!!!!!!!!!!!!!!!!!!! WOOOOOWWWWWWWWWW"
 label_settings = SubResource("LabelSettings_xrivr")
-
-[node name="Control2" parent="CanvasLayer" unique_id=1924119057 instance=ExtResource("23_k6yw3")]
 
 [node name="candies" type="Node3D" parent="." unique_id=1005540685]
 

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b873klyi5xfv4" path="res://scripts/dummy_camera.gd" id="2_apgft"]
 [ext_resource type="PackedScene" uid="uid://btcyw2ppxv8o5" path="res://3D models/hamster png.glb" id="3_tpwgc"]
 [ext_resource type="Script" uid="uid://cwiq4symi6x06" path="res://scripts/label.gd" id="4_7vfxu"]
+[ext_resource type="PackedScene" uid="uid://dgwlf6oqh2xjo" path="res://pause.tscn" id="5_eh6ys"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ftygx"]
 resource_name = "Material.003"
@@ -307,9 +308,9 @@ wait_time = 2.05
 one_shot = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1093306129]
-visible = false
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=300875982]
+visible = false
 anchors_preset = -1
 anchor_left = 0.36200002
 anchor_top = 0.45
@@ -324,6 +325,9 @@ text = "press R to Restart"
 label_settings = SubResource("LabelSettings_xrivr")
 vertical_alignment = 1
 script = ExtResource("4_7vfxu")
+
+[node name="menu" parent="CanvasLayer" unique_id=1924119057 instance=ExtResource("5_eh6ys")]
+visible = false
 
 [connection signal="timeout" from="Timers/fallingDeathTime" to="." method="_on_falling_death_time_timeout"]
 [connection signal="timeout" from="Timers/funnyFallTime" to="." method="_on_funny_fall_time_timeout"]

@@ -43,7 +43,8 @@ var autoTurn: bool
 @export var autoTurnTimeMultAfterKeyCam:=.3
 @export var keyCamSpeed:= .05
 
-@export var pushFlooredHasmter:= Vector3(0, .1, -5)
+@export var pushHasmter:= Vector3(5, 0, 0)
+@export var pushFlooredHasmter:= Vector3(20, 0, 0)
 
 #@export var turnAroundSpeed:=.5
 
@@ -251,8 +252,12 @@ func spawn_ragdoll():
 	current_ham_phy.global_transform = modelo.global_transform
 	get_parent().add_child(current_ham_phy)
 	if isFloored:
-		await current_ham_phy.ready
-		current_ham_phy.apply_force(pushFlooredHasmter, current_ham_phy.center_of_mass)
+		current_ham_phy.angular_velocity = pushFlooredHasmter.rotated(Vector3.UP, current_ham_phy.rotation.y)
+	else:
+		current_ham_phy.angular_velocity = pushHasmter.rotated(Vector3.UP, current_ham_phy.rotation.y)
+	#if isFloored:
+		#await current_ham_phy.ready
+		#current_ham_phy.apply_force(pushFlooredHasmter, current_ham_phy.center_of_mass)
 
 
 

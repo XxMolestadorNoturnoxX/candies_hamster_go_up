@@ -3085,13 +3085,12 @@ omni_range = 1.9914688
 [node name="maquinadelavar" parent="." unique_id=1504130674 instance=ExtResource("24_0locl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.593784, -4.2313385, -35.091408)
 
-[node name="hamster" parent="." unique_id=1051102226 node_paths=PackedStringArray("testing_spawnpoint") instance=ExtResource("1_535kw")]
+[node name="hamster" parent="." unique_id=1051102226 instance=ExtResource("1_535kw")]
 physics_interpolation_mode = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40036488, 0)
 wall_min_slide_angle = 0.87266463
 floor_snap_length = 0.13
 safe_margin = 0.006
-testing_spawnpoint = NodePath("Marker3D")
 
 [node name="Marker3D" type="Marker3D" parent="hamster" unique_id=586120508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3315058, 128.70483, -26.84825)

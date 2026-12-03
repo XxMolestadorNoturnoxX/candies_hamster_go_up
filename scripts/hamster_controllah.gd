@@ -126,7 +126,10 @@ func _physics_process(delta: float) -> void:
 	handle_jump()
 	handle_movement()
 	handle_auto_turn()
+	handle_shadow()
 
+func handle_shadow():
+	$sombra.global_position = $RayCast3D.get_collision_point()
 
 func handle_floored(delta: float):
 	if not is_on_floor():

@@ -92,6 +92,15 @@ _data = {
 &"move press r": SubResource("Animation_eh6ys")
 }
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_o4tx0"]
+top_radius = 0.21972656
+bottom_radius = 0.21972656
+height = 0.001
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_103b5"]
+transparency = 1
+albedo_color = Color(0, 0, 0, 0.5058824)
+
 [node name="hamster" type="CharacterBody3D" unique_id=1051102226 node_paths=PackedStringArray("pauseScreen")]
 collision_layer = 2
 script = ExtResource("1_apgft")
@@ -107,6 +116,7 @@ hamster_physics = ExtResource("2_qopqs")
 transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0.003759656, 0.25993785, -0.22817954)
 
 [node name="HamsterFeliz" type="MeshInstance3D" parent="modelo/hamster feliz" unique_id=1280846377]
+cast_shadow = 0
 mesh = ExtResource("3_qopqs")
 surface_material_override/0 = SubResource("StandardMaterial3D_qowr5")
 surface_material_override/1 = SubResource("StandardMaterial3D_55mys")
@@ -209,6 +219,17 @@ libraries/ = SubResource("AnimationLibrary_qvwhv")
 
 [node name="pause" parent="CanvasLayer" unique_id=1924119057 instance=ExtResource("5_eh6ys")]
 visible = false
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=330281756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18830413, 0)
+target_position = Vector3(0, -100, 0)
+
+[node name="sombra" type="MeshInstance3D" parent="." unique_id=951531535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0016293256, 0)
+layers = 2
+sorting_offset = -10.685
+mesh = SubResource("CylinderMesh_o4tx0")
+surface_material_override/0 = SubResource("StandardMaterial3D_103b5")
 
 [connection signal="timeout" from="Timers/fallingDeathTime" to="." method="_on_falling_death_time_timeout"]
 [connection signal="timeout" from="Timers/funnyFallTime" to="." method="_on_funny_fall_time_timeout"]

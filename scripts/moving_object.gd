@@ -1,28 +1,56 @@
-extends AnimatableBody3D
+extends Node3D
 
-@export var markers: Array[Marker3D]
-@export var times: Array[float]
-@export var still_times: Array[float]
+@export var markersNode: Node3D
+var markers: Array[Node]
+@export var times: Array[float] = [3]
+@export var still_times: Array[float] = [0]
+@export var easings: Array[Tween.EaseType] = [Tween.EASE_IN_OUT]
+@export var transes: Array[Tween.TransitionType] = [Tween.TRANS_CUBIC]
+
 var stopper: int = 1
 var steps: int = 1
 
-func _process(delta: float) -> void:
+
+@export var object: Node3D
+
+func _ready() -> void:
+	markers = markersNode.find_children("*", "Marker3D")
+	follow_course()
+
+func follow_course():
 	if markers.size() <= 0: return
 	
-	if 
-	
-	var tweenzao = create_tween()
 	for index in markers.size():
-		
-		if not still_times.get(index) == null: still_times[index] = still_times[0] 
-		
-		await tweenzao.tween_property(self, "global_position", \
-								markers[index].global_position, times[index]).timeout
-		await get_tree().create_timer(still_times[index]).timeout
+		check_and_patch_all(index)
+		await create_tween().tween_property(object, "global_transform", \
+							markers[index].global_transform, times[index]) \
+							.set_ease(easings[index])\
+							.set_trans(transes[index]).finished
+		if still_times[index] != 0:
+			await get_tree().create_timer(still_times[index]).timeout
 	
-func check_and_fill(arraye: Array, index: float):
+	restart()
+
+func restart():
+	follow_course()
+
+func check_and_patch_all(index: int):
+	check_and_patch(times, index) ;print("times")
+	check_and_patch(still_times, index) ;print("sti")
+	check_and_patch(easings, index) ;print("eas")
+	check_and_patch(transes, index) ;print("tran")
+
+func check_and_patch(arraye: Array, index: int):
 	#fills with first item
-	if not arraye.get(index): arraye[index] = arraye[0]
+	print(arraye, "tryna put ",  arraye[0], "in der but")
+	print("THE SIZE IS FUCKING ", arraye.size(), "AND INDEX IS FUCKING ", index)
+	if arraye.is_empty(): return
+	
+	if arraye.size() <= index: arraye.append(arraye[0]) ;print("put s")
+	elif arraye[index] == null: arraye.set(index, arraye[0]) ;print("put n")
+	
+	
+	
 
 
 	#var marker = markers[index]

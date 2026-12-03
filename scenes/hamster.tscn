@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://i137tef27jn0" path="res://scripts/hamster_controllah.gd" id="1_apgft"]
 [ext_resource type="Script" uid="uid://b873klyi5xfv4" path="res://scripts/dummy_camera.gd" id="2_apgft"]
-[ext_resource type="PackedScene" uid="uid://btcyw2ppxv8o5" path="res://3D models/hamster png.glb" id="3_tpwgc"]
+[ext_resource type="ArrayMesh" uid="uid://cr142hlup7k1w" path="res://3D models/player mesh.tres" id="2_eh6ys"]
 [ext_resource type="Script" uid="uid://cwiq4symi6x06" path="res://scripts/label.gd" id="4_7vfxu"]
-[ext_resource type="PackedScene" uid="uid://dgwlf6oqh2xjo" path="res://pause.tscn" id="5_eh6ys"]
+[ext_resource type="PackedScene" uid="uid://dgwlf6oqh2xjo" path="res://scenes/pause.tscn" id="5_eh6ys"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ftygx"]
 resource_name = "Material.003"
@@ -237,14 +237,84 @@ height = 0.45117188
 font_size = 40
 font_color = Color(0.99607843, 0.21960784, 0.40392157, 1)
 
-[node name="hamster" type="CharacterBody3D" unique_id=1051102226]
+[sub_resource type="Animation" id="Animation_7vfxu"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/press r:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(650.455, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_eh6ys"]
+resource_name = "move press r"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("Control/press r:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath("Control/press r:offset")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 100.0, 0.0]
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control/press r:offset")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.73333335, 0.16288151, 69, -0.76666665, -0.21996307, 0.83333325, -0.21996307, 0.014680311, -0.63333344, 0.74100596, 0.25, 0),
+"times": PackedFloat32Array(0, 2, 4)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qvwhv"]
+_data = {
+&"RESET": SubResource("Animation_7vfxu"),
+&"move press r": SubResource("Animation_eh6ys")
+}
+
+[node name="hamster" type="CharacterBody3D" unique_id=1051102226 node_paths=PackedStringArray("pauseScreen")]
 collision_layer = 2
 script = ExtResource("1_apgft")
+speed = 7
+gravity = 27
+jump_velocity = 15
+autoTurnSpeed = 0.04
+pauseScreen = NodePath("CanvasLayer/pause")
 
 [node name="modelo" type="Node3D" parent="." unique_id=364407617]
 
-[node name="hamster png" parent="modelo" unique_id=1921992084 instance=ExtResource("3_tpwgc")]
+[node name="hamster png" type="Node3D" parent="modelo" unique_id=1921992084]
 transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0.0006605722, 0.00071225315, -0.010209851)
+
+[node name="Empty_001" type="MeshInstance3D" parent="modelo/hamster png" unique_id=1058111012]
+transform = Transform3D(-1, -7.5497915e-08, -7.5497915e-08, 7.5497915e-08, 0, -1, 7.5497915e-08, -1, 0, 0, 2.5, 0)
+layers = 2
+mesh = ExtResource("2_eh6ys")
 
 [node name="base" type="MeshInstance3D" parent="modelo" unique_id=882870720]
 transform = Transform3D(0.19816, 0, 0, 0, 0.16083999, 0, 0, 0, 0.06764, 0, 0.17094842, 0)
@@ -271,11 +341,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22502136, 0)
 shape = SubResource("CapsuleShape3D_o4tx0")
 
 [node name="camera pivoty" type="Node3D" parent="." unique_id=407342679]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="camera pivotx" type="Node3D" parent="camera pivoty" unique_id=673513157]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.3422404, 0)
 
 [node name="SpringArm3D" type="SpringArm3D" parent="camera pivoty/camera pivotx" unique_id=2122545963]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 spring_length = 2.5
 
 [node name="dummy_camera" type="Node3D" parent="camera pivoty/camera pivotx/SpringArm3D" unique_id=122666933]
@@ -307,18 +379,32 @@ one_shot = true
 wait_time = 2.05
 one_shot = true
 
+[node name="startAutoTurn" type="Timer" parent="Timers" unique_id=1926666025]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1093306129]
 
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=300875982]
-visible = false
-anchors_preset = -1
-anchor_left = 0.36200002
-anchor_top = 0.45
-anchor_right = 0.648
-anchor_bottom = 1.2
-offset_left = -12.024017
-offset_top = 293.624
-offset_right = 0.5040283
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=124264464]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="press r" type="Label" parent="CanvasLayer/Control" unique_id=300875982]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -171.0
+offset_top = 2.455017
+offset_right = 171.0
+offset_bottom = 57.455017
 grow_horizontal = 2
 grow_vertical = 0
 text = "press R to Restart"
@@ -326,9 +412,14 @@ label_settings = SubResource("LabelSettings_xrivr")
 vertical_alignment = 1
 script = ExtResource("4_7vfxu")
 
-[node name="menu" parent="CanvasLayer" unique_id=1924119057 instance=ExtResource("5_eh6ys")]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Control/press r" unique_id=1401996478]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_qvwhv")
+
+[node name="pause" parent="CanvasLayer" unique_id=1924119057 instance=ExtResource("5_eh6ys")]
 visible = false
 
 [connection signal="timeout" from="Timers/fallingDeathTime" to="." method="_on_falling_death_time_timeout"]
 [connection signal="timeout" from="Timers/funnyFallTime" to="." method="_on_funny_fall_time_timeout"]
 [connection signal="timeout" from="Timers/showPressR" to="." method="_on_show_press_r_timeout"]
+[connection signal="timeout" from="Timers/startAutoTurn" to="." method="_on_start_auto_turn_timeout"]

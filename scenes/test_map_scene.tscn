@@ -38,6 +38,7 @@ size = Vector2(110, 110)
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=1547784510]
 transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 46.7243, -24.7815)
 shadow_enabled = true
+shadow_bias = 1.882
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=2080482190]
 environment = SubResource("Environment_5lc62")
@@ -130,3 +131,5 @@ polygon = PackedVector2Array(0, 0, 0, 2, 6, 0)
 depth = 6.0
 
 [node name="hamster" parent="." unique_id=1051102226 instance=ExtResource("2_88bmb")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1616144847]

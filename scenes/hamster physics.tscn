@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://y02fow7qg7ql"]
+
+[ext_resource type="ArrayMesh" uid="uid://cr142hlup7k1w" path="res://3D models/player mesh.tres" id="1_tr8gj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o4tx0"]
+size = Vector3(0.5053406, 0.43896484, 0.04675293)
+
+[node name="hamster physics" type="RigidBody3D" unique_id=2136708050]
+continuous_cd = true
+
+[node name="hamster png" type="Node3D" parent="." unique_id=429830406]
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0.0006605722, 0.00071225315, -0.010209851)
+
+[node name="Empty_001" type="MeshInstance3D" parent="hamster png" unique_id=1020987724]
+transform = Transform3D(-1, -7.5497915e-08, -7.5497915e-08, 7.5497915e-08, 0, -1, 7.5497915e-08, -1, 0, 0, 2.5, 0)
+layers = 2
+mesh = ExtResource("1_tr8gj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=151034742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0027313232, 0.21794128, 0.012634277)
+shape = SubResource("BoxShape3D_o4tx0")

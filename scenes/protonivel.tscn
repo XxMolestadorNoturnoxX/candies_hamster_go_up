@@ -27,6 +27,7 @@
 [ext_resource type="Shader" uid="uid://bmfdjab22k647" path="res://scenes/exposure.gdshader" id="26_7k388"]
 [ext_resource type="Shader" uid="uid://d3bn272fwpbaq" path="res://scripts/hsl.gdshader" id="26_i2ygh"]
 [ext_resource type="PackedScene" uid="uid://clewt1xhbb1a5" path="res://scenes/unicornio.tscn" id="27_4t7w4"]
+[ext_resource type="Texture2D" uid="uid://bdt4coqe8d6ni" path="res://HAMSTER.png" id="27_xvypc"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_hj8k2"]
 panorama = ExtResource("22_pm63b")
@@ -50,11 +51,7 @@ shader = ExtResource("26_7k388")
 shader_parameter/hue = 0.0
 shader_parameter/saturation = 0.0
 shader_parameter/value = 0.0
-shader_parameter/exposure = 0.5
-
-[sub_resource type="LabelSettings" id="LabelSettings_xrivr"]
-font_size = 32
-font_color = Color(0.99607843, 0.21960784, 0.40392157, 1)
+shader_parameter/exposure = 0.499999988824
 
 [node name="protonivel" type="Node3D" unique_id=1944153853]
 
@@ -152,7 +149,7 @@ environment = SubResource("Environment_p7hu7")
 
 [node name="win_area" parent="." unique_id=724903007 node_paths=PackedStringArray("win_screen") instance=ExtResource("23_pm63b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1788998, -32.063164, 6.173279)
-win_screen = NodePath("../CanvasLayer/Control")
+win_screen = NodePath("../CanvasLayer/Control/TextureRect")
 
 [node name="candies" type="Node3D" parent="." unique_id=1005540685]
 
@@ -183,32 +180,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.243326, 0.5359404, 36.633
 [node name="candy6" parent="candies" unique_id=1894820136 instance=ExtResource("25_bbmpn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9947238, 2.790406, 0.024125576)
 
-[node name="shader" type="CanvasLayer" parent="." unique_id=716819973]
-
-[node name="ColorRect" type="ColorRect" parent="shader" unique_id=758094646 groups=["shader_dessat"]]
-z_index = -1
-material = SubResource("ShaderMaterial_o4tx0")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_behavior_recursive = 1
-
-[node name="ColorRect2" type="ColorRect" parent="shader" unique_id=2033492361 groups=["shader_dessat"]]
-z_index = -1
-material = SubResource("ShaderMaterial_xvypc")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_behavior_recursive = 1
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=820379047]
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=1809127283]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1140.0
@@ -217,6 +191,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Button" type="Button" parent="CanvasLayer/Control" unique_id=1831930743]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.344
@@ -233,6 +208,7 @@ size_flags_vertical = 8
 text = "kys"
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control" unique_id=541080153]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -241,23 +217,60 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1.540184e-06, 0.39762858, 0.4837091, 1)
 
-[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=526864312]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=1162788036]
+visible = false
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.65500003
-anchor_right = 0.642
-anchor_bottom = 0.74700004
-offset_left = -533.0
-offset_top = -140.99503
-offset_right = 453.12
-offset_bottom = -110.86304
+anchor_right = 1.0105263
+anchor_bottom = 1.0302067
 grow_horizontal = 2
 grow_vertical = 2
-text = "CONGARTES YOU WON!!!!!!!!!!!!!!!!!!!!!!!!!!!! WOOOOOWWWWWWWWWW"
-label_settings = SubResource("LabelSettings_xrivr")
+texture = ExtResource("27_xvypc")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="RichTextLabel" parent="CanvasLayer/Control" unique_id=1985070142]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.067
+anchor_top = -0.3
+anchor_right = 0.933
+anchor_bottom = 0.5
+offset_left = 0.55999756
+offset_right = -0.5599365
+offset_bottom = -43.059998
+grow_horizontal = 2
+theme_override_colors/default_color = Color(0.99607843, 0.21960784, 0.40392157, 1)
+theme_override_font_sizes/normal_font_size = 80
+bbcode_enabled = true
+text = "[rainbow freq=1.0 sat=1 val=1 speed=0.3] [wave amp=69.0 freq=4.4 connected=1]You Won!!!!!!!!!!![/wave][/rainbow]"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="shader" type="CanvasLayer" parent="." unique_id=716819973]
+
+[node name="ColorRect" type="ColorRect" parent="shader" unique_id=758094646 groups=["shader_dessat"]]
+visible = false
+z_index = -1
+material = SubResource("ShaderMaterial_o4tx0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 1
+
+[node name="ColorRect2" type="ColorRect" parent="shader" unique_id=2033492361 groups=["EXPOS"]]
+z_index = -1
+material = SubResource("ShaderMaterial_xvypc")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 1
 
 [node name="unicornio" parent="." unique_id=1895949730 instance=ExtResource("27_4t7w4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.187862, 0, 50.297264)
 
 [connection signal="body_entered" from="win_area" to="hamster" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="win_area" to="win_area" method="_on_body_entered"]

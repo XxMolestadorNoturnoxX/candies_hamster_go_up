@@ -193,7 +193,7 @@ shadow_mesh = SubResource("ArrayMesh_oaume")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ut4hn"]
 cull_mode = 2
 
-[node name="unicornio" type="Node3D" unique_id=1895949730]
+[node name="unicornio" type="Node3D" unique_id=1895949730 groups=["unicornio"]]
 script = ExtResource("1_as660")
 
 [node name="Cavalo3dlowpolyrealatualizadosemcuboembaixo" type="Node3D" parent="." unique_id=882643377]

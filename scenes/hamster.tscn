@@ -101,12 +101,13 @@ height = 0.001
 transparency = 1
 albedo_color = Color(0, 0, 0, 0.5058824)
 
-[node name="hamster" type="CharacterBody3D" unique_id=1051102226 node_paths=PackedStringArray("pauseScreen")]
+[node name="hamster" type="CharacterBody3D" unique_id=1051102226 node_paths=PackedStringArray("pauseScreen") groups=["hamster"]]
 collision_layer = 2
 script = ExtResource("1_apgft")
 speed = 7
 gravity = 27
 jump_velocity = 15
+mouseMovementToleranceForAutoTurn = 8.0
 pauseScreen = NodePath("CanvasLayer/pause")
 hamster_physics = ExtResource("2_qopqs")
 

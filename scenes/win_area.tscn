@@ -16,13 +16,14 @@ emission_energy_multiplier = 16.0
 material = SubResource("StandardMaterial3D_103b5")
 size = Vector3(84.542725, 56.71222, 78.234375)
 
-[node name="win_area" type="Area3D" unique_id=724903007]
+[node name="win_area" type="Area3D" unique_id=724903007 groups=["win_area"]]
 collision_mask = 3
 script = ExtResource("1_ito5k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1689794591]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -27.955566, 0)
 shape = SubResource("BoxShape3D_xrivr")
+disabled = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=741138844]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -26.533844, 0)

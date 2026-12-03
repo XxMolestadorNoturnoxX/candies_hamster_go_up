@@ -8,8 +8,10 @@
 script = ExtResource("1_yyywg")
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=820168841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49711126, 0)
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1471805491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49711126, 0)
 collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1650939351]
@@ -17,6 +19,7 @@ shape = SubResource("BoxShape3D_o4tx0")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1131096447]
 light_color = Color(0.9019608, 0.47058824, 0.8862745, 1)
+light_energy = 5.593
 light_size = 0.35
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

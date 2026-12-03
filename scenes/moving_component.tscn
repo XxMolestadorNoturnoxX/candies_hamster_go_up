@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d2a6tg5vr80vt" path="res://scripts/moving_object.gd" id="1_yoglq"]
 
-[node name="movingComponent" type="Node" unique_id=1752581751 node_paths=PackedStringArray("markersNode")]
+[node name="movingComponent" type="Node3D" unique_id=1375322059 node_paths=PackedStringArray("markersNode")]
 script = ExtResource("1_yoglq")
 markersNode = NodePath("markers")
 

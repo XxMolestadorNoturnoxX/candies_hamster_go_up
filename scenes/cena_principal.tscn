@@ -44,9 +44,6 @@ shader_parameter/exposure = 0.499999988824
 
 [node name="cena principal" type="Node3D" unique_id=271155854]
 
-[node name="hamster" parent="." unique_id=1051102226 instance=ExtResource("1_r3ap5")]
-transform = Transform3D(-0.9999957, 0, 0.0029264966, 0, 1, 0, -0.0029264966, 0, -0.9999957, 0, 0, 0)
-
 [node name="trechos de nivel art" type="Node3D" parent="." unique_id=790310760]
 
 [node name="scaler" type="Node3D" parent="trechos de nivel art" unique_id=593171510]
@@ -97,10 +94,9 @@ transform = Transform3D(0.69, 0, 0, 0, 0.69000006, 0, 0, 0, 0.68999994, -0.49878
 
 [node name="sfsdfg2" parent="trechos de nivel art/trecho1/objetos/moving object" unique_id=316667384 instance=ExtResource("6_sro0o")]
 
-[node name="movingComponent" type="Node" parent="trechos de nivel art/trecho1/objetos/moving object" unique_id=1752581751 node_paths=PackedStringArray("markersNode", "object")]
+[node name="movingComponent" type="Node" parent="trechos de nivel art/trecho1/objetos/moving object" unique_id=1752581751 node_paths=PackedStringArray("markersNode")]
 script = ExtResource("10_sro0o")
 markersNode = NodePath("markers")
-object = NodePath("")
 
 [node name="markers" type="Node3D" parent="trechos de nivel art/trecho1/objetos/moving object/movingComponent" unique_id=1604722836]
 
@@ -250,3 +246,7 @@ mouse_behavior_recursive = 1
 
 [node name="unicornio" parent="." unique_id=1895949730 instance=ExtResource("17_0vce4")]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 31.86185, 36.775467)
+
+[node name="hamster" parent="." unique_id=1051102226 instance=ExtResource("1_r3ap5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40036488, 0)
+wall_min_slide_angle = 0.87266463

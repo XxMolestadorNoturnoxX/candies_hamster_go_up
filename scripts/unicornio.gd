@@ -2,6 +2,7 @@ extends Node3D
 
 @export var add_scale := 0.1
 @export var vidas := 10
+@export var canTomarHit: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -11,8 +12,10 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	
-	if Input.is_action_just_pressed("tacar"):
+	if Input.is_action_just_pressed("tacar") and canTomarHit:
 		tomar_hit()
+	
+	look_at(get_tree().get_first_node_in_group("hamster").global_position)
 	
 	if vidas <= 0:
 		explodir()
@@ -23,13 +26,17 @@ func tomar_hit():
 
 func explodir():
 	hide()
-	var dessat = get_tree().get_nodes_in_group("shader_dessat")[0] as ColorRect
+	get_tree().get_first_node_in_group("hamster").invincible = true
+	get_tree().get_first_node_in_group("win_area").start()
+	var dessat = get_tree().get_first_node_in_group("shader_dessat") as ColorRect
 	var recolor_tween := create_tween()
-	await recolor_tween.tween_property(dessat.material, "shader_parameter/saturation", 1, 4).finished
+	await recolor_tween.tween_property(dessat.material, "shader_parameter/saturation", 1, 3).finished
 	var brightness_tween := create_tween()
-	$"../shader/ColorRect".hide()
-	$"../shader/ColorRect2".show()
-	await brightness_tween.tween_property($"../shader/ColorRect2".material, "shader_parameter/exposure", 0.37, 4).finished
+	get_tree().get_first_node_in_group("shader_dessat").hide()
+	get_tree().get_first_node_in_group("EXPOS").show()
+	await brightness_tween.tween_property(get_tree().get_first_node_in_group("EXPOS").material, "shader_parameter/exposure", 0.4, .69).finished
 	var tween := create_tween()
-	await tween.tween_property($"../shader/ColorRect2".material, "shader_parameter/exposure", 0.5, 6).finished
+	await tween.tween_property(get_tree().get_first_node_in_group("EXPOS").material, "shader_parameter/exposure", .57, .69).finished
+	#get_tree().get_first_node_in_group("EXPOS").material.set("shader_parameter/exposure", .1)
+	#get_tree().get_first_node_in_group("EXPOS").material.set("shader_parameter/exposure", .5)
 	queue_free()

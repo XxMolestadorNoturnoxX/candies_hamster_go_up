@@ -51,6 +51,8 @@ var autoTurn: bool
 
 @export var hamster_physics: PackedScene
 
+var invincible: bool
+
 var current_ham_phy: RigidBody3D
 var autoturndefaultwaititme
 
@@ -226,6 +228,7 @@ func respawn():
 	show()
 
 func _on_falling_death_time_timeout() -> void:
+	if invincible: return
 	ragdoll()
 
 func ragdoll():

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cnbulrljbpq8y"]
+
+[ext_resource type="Script" uid="uid://d2a6tg5vr80vt" path="res://scripts/moving_object.gd" id="1_yoglq"]
+
+[node name="movingComponent" type="Node" unique_id=1752581751 node_paths=PackedStringArray("markersNode")]
+script = ExtResource("1_yoglq")
+markersNode = NodePath("markers")
+
+[node name="markers" type="Node3D" parent="." unique_id=1604722836]
+
+[node name="Marker3D" type="Marker3D" parent="markers" unique_id=2091537212]
+gizmo_extents = 2.35

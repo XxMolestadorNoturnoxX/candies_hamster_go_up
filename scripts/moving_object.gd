@@ -1,4 +1,4 @@
-extends Node3D
+extends Node
 
 @export var markersNode: Node3D
 var markers: Array[Node]

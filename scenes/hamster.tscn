@@ -479,7 +479,6 @@ script = ExtResource("1_apgft")
 speed = 7
 gravity = 27
 jump_velocity = 15
-autoTurnSpeed = 0.04
 pauseScreen = NodePath("CanvasLayer/pause")
 
 [node name="modelo" type="Node3D" parent="." unique_id=364407617]

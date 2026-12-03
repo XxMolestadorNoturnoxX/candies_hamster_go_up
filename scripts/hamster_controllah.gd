@@ -39,7 +39,11 @@ var autoTurn: bool
 
 @export var defaultCameraX:=.6
 @export var mouseMovementToleranceForAutoTurn:=20.
-@export_range(0, 1) var autoTurnSpeed:=.02
+@export_range(0, 1) var autoTurnSpeed:=.04
+@export var autoTurnTimeMultAfterKeyCam:=.3
+@export var keyCamSpeed:= .05
+
+@export var pushFlooredHasmter:= Vector3(0, .1, -5)
 
 #@export var turnAroundSpeed:=.5
 
@@ -48,16 +52,16 @@ var autoTurn: bool
 @export var hamster_physics: PackedScene
 
 var current_ham_phy: RigidBody3D
-
+var autoturndefaultwaititme
 
 func _ready() -> void:
 	Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+	autoturndefaultwaititme = start_auto_turn_time.wait_time
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		if event.relative.length() > mouseMovementToleranceForAutoTurn:
-			autoTurn = false
-			start_auto_turn_time.start()
+			halt_auto_turn()
 		#rotate_y(deg_to_rad(-event.relative.x*sens))
 		var mouseAngleRad = Vector2(deg_to_rad(-event.relative.y*sens), deg_to_rad(-event.relative.x*sens))
 		move_camera_by_rad(mouseAngleRad)
@@ -71,6 +75,11 @@ func _input(event: InputEvent) -> void:
 		get_tree().paused = true
 	if Input.is_action_just_pressed("ragdoll"):
 		ragdoll()
+	if Input.is_action_just_pressed("tacar"):
+		pass
+	
+	
+	
 
 func move_camera_by_rad(radians: Vector2):
 	camera_pivoty.rotate_y(radians.y)
@@ -114,6 +123,7 @@ func _physics_process(delta: float) -> void:
 	handle_jump()
 	handle_movement()
 	handle_auto_turn()
+	handle_key_cam()
 
 
 func handle_floored(delta: float):
@@ -185,8 +195,16 @@ func jump():
 	velocity.y=jump_velocity
 	jumped = true
 
+func handle_key_cam():
+	var keyCam := Vector2(Input.get_axis("camera_down", "camera_up"), \
+							-Input.get_axis("camera_left", "camera_right"))*keyCamSpeed
+	if keyCam.length() > .03:
+		halt_auto_turn(autoTurnTimeMultAfterKeyCam)
+	move_camera_by_rad(keyCam)
 
-
+func halt_auto_turn(multiplier: float = 1):
+	autoTurn = false
+	start_auto_turn_time.start(autoturndefaultwaititme*multiplier)
 
 func respawn():
 	if !currentCheckpoint: return
@@ -214,10 +232,16 @@ func ragdoll():
 func die():
 	isDead = true
 	hide()
+	spawn_ragdoll()
+
+func spawn_ragdoll():
 	current_ham_phy = hamster_physics.instantiate()
 	current_ham_phy.linear_velocity = velocity
 	current_ham_phy.global_transform = modelo.global_transform
 	get_parent().add_child(current_ham_phy)
+	if isFloored:
+		await current_ham_phy.ready
+		current_ham_phy.apply_force(pushFlooredHasmter, current_ham_phy.center_of_mass)
 
 
 

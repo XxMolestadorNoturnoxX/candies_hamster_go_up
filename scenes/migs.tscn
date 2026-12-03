@@ -152,6 +152,9 @@ transform = Transform3D(-0.52767617, -0.21284688, 0.31425142, -0.02153701, 0.554
 [node name="sfsdfg30" parent="cena principal/trechos de nivel mig/trecho/coisas/Node3D" unique_id=272987428 instance=ExtResource("4_1jjut")]
 transform = Transform3D(0.33818504, 0.87999105, -0.623014, 0.8374729, 0.19685933, 0.7326564, 0.6790949, -0.6810008, -0.5932689, -6.4020567, 6.9159164, -7.3240905)
 
+[node name="sfsdfg32" parent="cena principal/trechos de nivel mig/trecho/coisas/Node3D" unique_id=935309452 instance=ExtResource("4_1jjut")]
+transform = Transform3D(0.38693553, 1.1501887, 1.3158447, -1.5431302, -0.4078326, 0.8102603, 0.8204453, -1.3095183, 0.90339977, -10.636862, 10.188098, -8.402035)
+
 [node name="plat" type="Node3D" parent="cena principal/trechos de nivel mig/trecho/coisas/Node3D" unique_id=2069435134]
 transform = Transform3D(0.45558092, 0, 0, 0, 0.45558092, 0, 0, 0, 0.45558092, 1.06747, -0.12870044, 0)
 

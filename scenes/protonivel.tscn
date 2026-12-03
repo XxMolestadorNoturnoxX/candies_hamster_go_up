@@ -183,7 +183,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9947238, 2.790406, 0.02412
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=820379047]
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=1809127283]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1140.0
@@ -192,6 +191,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Button" type="Button" parent="CanvasLayer/Control" unique_id=1831930743]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.344
@@ -208,6 +208,7 @@ size_flags_vertical = 8
 text = "kys"
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control" unique_id=541080153]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -217,6 +218,7 @@ grow_vertical = 2
 color = Color(1.540184e-06, 0.39762858, 0.4837091, 1)
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=1162788036]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0105263
@@ -227,6 +229,7 @@ texture = ExtResource("27_xvypc")
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="RichTextLabel" parent="CanvasLayer/Control" unique_id=1985070142]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.067

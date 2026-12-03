@@ -14,6 +14,8 @@ var steps: int = 1
 @export var object: Node3D
 
 func _ready() -> void:
+	if !object:
+		object = get_parent().find_children("*", "AnimatableBody3D")[0] as Node3D
 	markers = markersNode.find_children("*", "Marker3D")
 	follow_course()
 

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Jogo do Hamster feliz e do Unicórnio"
-run/main_scene="uid://cnvo78m3lh62l"
+run/main_scene="uid://dvfq6kh0rtqw4"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://imagens/icon.svg"
 

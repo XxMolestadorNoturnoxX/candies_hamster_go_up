@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://dwpr01x01x246"]
 
 [ext_resource type="PackedScene" uid="uid://cnbulrljbpq8y" path="res://scenes/moving_component.tscn" id="1_ms375"]
+[ext_resource type="PackedScene" uid="uid://ciki4q137urrf" path="res://scenes/hamster.tscn" id="2_1tdcd"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_haj5c"]
 resource_name = "Material"
@@ -125,3 +126,6 @@ shape = SubResource("ConcavePolygonShape3D_xkvy4")
 
 [node name="movingComponent" parent="." unique_id=1752581751 node_paths=PackedStringArray("object") instance=ExtResource("1_ms375")]
 object = NodePath("../platform")
+
+[node name="hamster" parent="." unique_id=1051102226 instance=ExtResource("2_1tdcd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7521597, -0.054855328, 0.23895249)

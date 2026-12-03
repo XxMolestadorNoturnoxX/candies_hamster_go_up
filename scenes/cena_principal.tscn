@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://dvfq6kh0rtqw4"]
+
+[ext_resource type="Texture2D" uid="uid://ohrx8n2icaee" path="res://imagens/ceis/Epic_GloriousPink_edited_boooom3.png" id="1_afkg8"]
+[ext_resource type="PackedScene" uid="uid://ciki4q137urrf" path="res://scenes/hamster.tscn" id="1_r3ap5"]
+[ext_resource type="Texture2D" uid="uid://bdt4coqe8d6ni" path="res://HAMSTER.png" id="2_r3ap5"]
+[ext_resource type="Shader" uid="uid://d3bn272fwpbaq" path="res://scripts/hsl.gdshader" id="3_4m1tu"]
+[ext_resource type="Shader" uid="uid://bmfdjab22k647" path="res://scenes/exposure.gdshader" id="4_qivkf"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_0438f"]
+panorama = ExtResource("1_afkg8")
+
+[sub_resource type="Sky" id="Sky_d8mrn"]
+sky_material = SubResource("PanoramaSkyMaterial_0438f")
+
+[sub_resource type="Environment" id="Environment_8ncq5"]
+background_mode = 2
+sky = SubResource("Sky_d8mrn")
+tonemap_mode = 2
+tonemap_exposure = 0.85
+glow_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8kwb5"]
+shader = ExtResource("3_4m1tu")
+shader_parameter/saturation = 0.20400000969
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s5j6r"]
+shader = ExtResource("4_qivkf")
+shader_parameter/hue = 0.0
+shader_parameter/saturation = 0.0
+shader_parameter/value = 0.0
+shader_parameter/exposure = 0.499999988824
+
+[node name="cena principal" type="Node3D" unique_id=271155854]
+
+[node name="hamster" parent="." unique_id=1051102226 instance=ExtResource("1_r3ap5")]
+
+[node name="trechos de nivel art" type="Node3D" parent="." unique_id=790310760]
+
+[node name="trechos de nivel mig" type="Node3D" parent="." unique_id=1444731861]
+
+[node name="Environment" type="Node3D" parent="." unique_id=267907759]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=1884070506]
+transform = Transform3D(-0.866023, -0.43301603, 0.25000092, 0, 0.4999981, 0.866027, -0.50000304, 0.74999905, -0.43301046, 0, 46.7243, -24.7815)
+light_energy = 0.5
+light_indirect_energy = 0.5
+light_volumetric_fog_energy = 0.5
+light_specular = 0.3
+light_cull_mask = 4294966275
+shadow_enabled = true
+shadow_bias = 1.585
+shadow_blur = 9.045
+shadow_caster_mask = 4294966273
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 25.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=766054279]
+environment = SubResource("Environment_8ncq5")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2137320714]
+
+[node name="win_screen" type="CanvasLayer" parent="." unique_id=2023919611]
+
+[node name="Control" type="Control" parent="win_screen" unique_id=789788274]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1140.0
+offset_bottom = 629.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="win_screen/Control" unique_id=749594866]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.344
+anchor_top = 0.606
+anchor_right = 0.688
+anchor_bottom = 0.83800006
+offset_left = 173.84
+offset_top = -70.67401
+offset_right = -210.32
+offset_bottom = -208.60205
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 8
+text = "kys"
+
+[node name="ColorRect" type="ColorRect" parent="win_screen/Control" unique_id=370711083]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1.540184e-06, 0.39762858, 0.4837091, 1)
+
+[node name="TextureRect" type="TextureRect" parent="win_screen/Control" unique_id=926736217]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0105263
+anchor_bottom = 1.0302067
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_r3ap5")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="RichTextLabel" parent="win_screen/Control" unique_id=845475917]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.067
+anchor_top = -0.3
+anchor_right = 0.933
+anchor_bottom = 0.5
+offset_left = 0.55999756
+offset_right = -0.5599365
+offset_bottom = -43.059998
+grow_horizontal = 2
+theme_override_colors/default_color = Color(0.99607843, 0.21960784, 0.40392157, 1)
+theme_override_font_sizes/normal_font_size = 80
+bbcode_enabled = true
+text = "[rainbow freq=1.0 sat=1 val=1 speed=0.3] [wave amp=69.0 freq=4.4 connected=1]You Won!!!!!!!!!!![/wave][/rainbow]"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="shader" type="CanvasLayer" parent="." unique_id=1621681510]
+
+[node name="ColorRect" type="ColorRect" parent="shader" unique_id=758421857 groups=["shader_dessat"]]
+z_index = -1
+material = SubResource("ShaderMaterial_8kwb5")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 1
+
+[node name="ColorRect2" type="ColorRect" parent="shader" unique_id=1411283056 groups=["EXPOS"]]
+visible = false
+z_index = -1
+material = SubResource("ShaderMaterial_s5j6r")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 1

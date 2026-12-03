@@ -1261,7 +1261,7 @@ still_times = Array[float]([1.0])
 [node name="markers" type="Node3D" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/rose oewoe/movingComponent" unique_id=1066821761]
 
 [node name="Marker3D3" type="Marker3D" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/rose oewoe/movingComponent/markers" unique_id=1595789271]
-transform = Transform3D(0.313827, -0.9494802, 0, 0.9494802, 0.313827, 0, -3.5527137e-15, 2.6645353e-15, 1, -5.6379743, 1.8631022, 2.091)
+transform = Transform3D(0.313827, -0.9494802, 0, 0.9494802, 0.313827, 0, -3.5527137e-15, 2.6645353e-15, 1, -6.3844013, 2.1098151, 2.091)
 gizmo_extents = 2.35
 
 [node name="Marker3D4" type="Marker3D" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/rose oewoe/movingComponent/markers" unique_id=2073118131]
@@ -1281,9 +1281,12 @@ transform = Transform3D(0.79017836, 0, 0.6128769, 0, 1, 0, -0.6128769, 0, 0.7901
 [node name="carrosel" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/carrocer" unique_id=956458015 instance=ExtResource("13_xbxri")]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
 
+[node name="area de combate" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/carrocer/carrosel" index="1" unique_id=390308109 node_paths=PackedStringArray("label_click")]
+collision_mask = 3
+label_click = NodePath("../../../../../../win_screen/Control2/click")
+
 [node name="unicornio" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/carrocer" unique_id=1895949730 instance=ExtResource("14_5o557")]
 transform = Transform3D(-0.5268136, -0.07403449, 0.25887197, 0, 0.5688271, 0.1626782, -0.26925045, 0.1448554, -0.50650716, -3.1095133, 4.6484833, 4.539896)
-canTomarHit = true
 
 [node name="Environment" type="Node3D" parent="cena principal" unique_id=267907759]
 

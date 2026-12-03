@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmdjlmd3q3jrv"
-path.s3tc="res://.godot/imported/hamster png_happy hamster.webp-7e11d169da6a0f964bc06321be136fef.s3tc.ctex"
+uid="uid://cru1mcndm6pts"
+path.s3tc="res://.godot/imported/hamster feliz_hamster happy face.png-df0a429d4e35f7a837fadb239f72e6b9.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "22d59ed8bd1dd5b3980977d9410ac5e6"
+"md5": "d9eda4bcbbed9cd6a92cf44a501ab4ac"
 }
 
 [deps]
 
-source_file="res://3D models/hamster png_happy hamster.webp"
-dest_files=["res://.godot/imported/hamster png_happy hamster.webp-7e11d169da6a0f964bc06321be136fef.s3tc.ctex"]
+source_file="res://3D models/hamster feliz_hamster happy face.png"
+dest_files=["res://.godot/imported/hamster feliz_hamster happy face.png-df0a429d4e35f7a837fadb239f72e6b9.s3tc.ctex"]
 
 [params]
 

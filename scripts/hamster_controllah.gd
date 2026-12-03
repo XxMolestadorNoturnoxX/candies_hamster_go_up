@@ -73,13 +73,14 @@ func _input(event: InputEvent) -> void:
 		pauseScreen.show()
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		get_tree().paused = true
+	
+	if isDead: return
+	
 	if Input.is_action_just_pressed("ragdoll"):
 		ragdoll()
 	if Input.is_action_just_pressed("tacar"):
 		pass
-	
-	
-	
+
 
 func move_camera_by_rad(radians: Vector2):
 	camera_pivoty.rotate_y(radians.y)
@@ -119,11 +120,12 @@ func handle_camera():
 	camera_pivotx.rotation.x=clamp(camera_pivotx.rotation.x,deg_to_rad(-mvca),deg_to_rad(mvca))
 
 func _physics_process(delta: float) -> void:
+	handle_key_cam()
+	if isDead: return
 	handle_floored(delta)
 	handle_jump()
 	handle_movement()
 	handle_auto_turn()
-	handle_key_cam()
 
 
 func handle_floored(delta: float):

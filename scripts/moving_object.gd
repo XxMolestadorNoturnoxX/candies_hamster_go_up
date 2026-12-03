@@ -13,17 +13,18 @@ func _process(delta: float) -> void:
 	
 	var tweenzao = create_tween()
 	for index in markers.size():
-		if not times.get(index): times[index] = times[0]
+		
 		if not still_times.get(index) == null: still_times[index] = still_times[0] 
 		
 		await tweenzao.tween_property(self, "global_position", \
 								markers[index].global_position, times[index]).timeout
 		await get_tree().create_timer(still_times[index]).timeout
 	
-	func check_and_fill(arraye: Array, index: float):
-		
-	
-	
+func check_and_fill(arraye: Array, index: float):
+	#fills with first item
+	if not arraye.get(index): arraye[index] = arraye[0]
+
+
 	#var marker = markers[index]
 	#var direction: Vector3 = (marker.position - position).normalized()
 	#position += speed.get(index) * direction * delta * stopper

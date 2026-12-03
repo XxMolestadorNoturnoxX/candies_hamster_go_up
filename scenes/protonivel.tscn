@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://ohrx8n2icaee" path="res://imagens/ceis/Epic_GloriousPink_edited_boooom3.png" id="22_pm63b"]
 [ext_resource type="PackedScene" uid="uid://cs048jeidahd6" path="res://scenes/win_area.tscn" id="23_pm63b"]
 [ext_resource type="PackedScene" uid="uid://b3vsakvjuwfxn" path="res://scenes/candy.tscn" id="25_bbmpn"]
+[ext_resource type="Shader" uid="uid://bmfdjab22k647" path="res://scenes/exposure.gdshader" id="26_7k388"]
 [ext_resource type="Shader" uid="uid://d3bn272fwpbaq" path="res://scripts/hsl.gdshader" id="26_i2ygh"]
 [ext_resource type="PackedScene" uid="uid://clewt1xhbb1a5" path="res://scenes/unicornio.tscn" id="27_4t7w4"]
 
@@ -43,6 +44,13 @@ glow_enabled = true
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o4tx0"]
 shader = ExtResource("26_i2ygh")
 shader_parameter/saturation = 0.20400000969
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xvypc"]
+shader = ExtResource("26_7k388")
+shader_parameter/hue = 0.0
+shader_parameter/saturation = 0.0
+shader_parameter/value = 0.0
+shader_parameter/exposure = 0.5
 
 [sub_resource type="LabelSettings" id="LabelSettings_xrivr"]
 font_size = 32
@@ -180,6 +188,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9947238, 2.790406, 0.02412
 [node name="ColorRect" type="ColorRect" parent="shader" unique_id=758094646 groups=["shader_dessat"]]
 z_index = -1
 material = SubResource("ShaderMaterial_o4tx0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 1
+
+[node name="ColorRect2" type="ColorRect" parent="shader" unique_id=2033492361 groups=["shader_dessat"]]
+z_index = -1
+material = SubResource("ShaderMaterial_xvypc")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

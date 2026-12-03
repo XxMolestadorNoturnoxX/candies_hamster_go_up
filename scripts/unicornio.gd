@@ -4,6 +4,8 @@ extends Node3D
 @export var vidas := 10
 @export var canTomarHit: bool = false
 
+@export var seta: Node3D
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -34,9 +36,11 @@ func explodir():
 	var brightness_tween := create_tween()
 	get_tree().get_first_node_in_group("shader_dessat").hide()
 	get_tree().get_first_node_in_group("EXPOS").show()
+	seta.show()
 	await brightness_tween.tween_property(get_tree().get_first_node_in_group("EXPOS").material, "shader_parameter/exposure", 0.4, .69).finished
 	var tween := create_tween()
 	await tween.tween_property(get_tree().get_first_node_in_group("EXPOS").material, "shader_parameter/exposure", .57, .69).finished
 	#get_tree().get_first_node_in_group("EXPOS").material.set("shader_parameter/exposure", .1)
 	#get_tree().get_first_node_in_group("EXPOS").material.set("shader_parameter/exposure", .5)
+	
 	queue_free()

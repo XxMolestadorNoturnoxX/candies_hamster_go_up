@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://c05fgdfeayrm" path="res://3D models/carrosel.tscn" id="13_xbxri"]
 [ext_resource type="PackedScene" uid="uid://clewt1xhbb1a5" path="res://scenes/unicornio.tscn" id="14_5o557"]
 [ext_resource type="ArrayMesh" uid="uid://1i7qioc1rsd5" path="res://3D models/marretares.tres" id="15_sdyy3"]
+[ext_resource type="Texture2D" uid="uid://c1u2548vc35wk" path="res://3D models/seta png.png" id="18_i66m7"]
 [ext_resource type="PackedScene" uid="uid://dj8dj4creyohm" path="res://3D models/jinwoodagger_(2).tscn" id="18_sdyy3"]
 [ext_resource type="Script" uid="uid://cwiq4symi6x06" path="res://scripts/label.gd" id="21_edr4f"]
 [ext_resource type="PackedScene" uid="uid://bwq3p8v3sppy" path="res://3D models/maquinadelavar.tscn" id="24_0locl"]
@@ -573,6 +574,16 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_32k1g")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4fdd4"]
+transparency = 1
+albedo_texture = ExtResource("18_i66m7")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yrrvu"]
+transparency = 1
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_o4tx0"]
+material = SubResource("StandardMaterial3D_yrrvu")
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_0438f"]
 panorama = ExtResource("6_w48i3")
@@ -1261,18 +1272,18 @@ still_times = Array[float]([1.0])
 [node name="markers" type="Node3D" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/rose oewoe/movingComponent" unique_id=1066821761]
 
 [node name="Marker3D3" type="Marker3D" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/rose oewoe/movingComponent/markers" unique_id=1595789271]
-transform = Transform3D(0.313827, -0.9494802, 0, 0.9494802, 0.313827, 0, -3.5527137e-15, 2.6645353e-15, 1, -6.3844013, 2.1098151, 2.091)
+transform = Transform3D(0.313827, -0.9494802, 0, 0.9494802, 0.313827, 0, -3.5527137e-15, 2.6645353e-15, 1, -6.3844013, 2.1098151, 2.2132483)
 gizmo_extents = 2.35
 
 [node name="Marker3D4" type="Marker3D" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/rose oewoe/movingComponent/markers" unique_id=2073118131]
-transform = Transform3D(0.313827, -0.9494802, 0, 0.9494802, 0.313827, 0, -3.5527137e-15, 2.6645353e-15, 1, -8.433078e-16, 2.7873438e-16, 2.0909252)
+transform = Transform3D(0.313827, -0.9494802, 0, 0.9494802, 0.313827, 0, -3.5527137e-15, 2.6645353e-15, 1, -1.0541347e-15, 3.4841798e-16, 2.2131734)
 gizmo_extents = 2.35
 
 [node name="Marker3D" type="Marker3D" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/rose oewoe/movingComponent/markers" unique_id=1764926279]
 gizmo_extents = 2.35
 
 [node name="Marker3D2" type="Marker3D" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/rose oewoe/movingComponent/markers" unique_id=1994506235]
-transform = Transform3D(0.31382698, -0.9494802, 3.644861e-15, 0.9494802, 0.31382698, 2.537028e-15, -3.5527135e-15, 2.6645355e-15, 1, -8.433078e-16, 2.7873438e-16, 2.0909252)
+transform = Transform3D(0.31382698, -0.9494802, 3.644861e-15, 0.9494802, 0.31382698, 2.537028e-15, -3.5527135e-15, 2.6645355e-15, 1, -6.085572e-16, 6.5856505e-16, 2.2131734)
 gizmo_extents = 2.35
 
 [node name="carrocer" type="Node3D" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas" unique_id=1549207095]
@@ -1285,8 +1296,57 @@ transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
 collision_mask = 3
 label_click = NodePath("../../../../../../win_screen/Control2/click")
 
-[node name="unicornio" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/carrocer" unique_id=1895949730 instance=ExtResource("14_5o557")]
+[node name="setas" type="Node3D" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/carrocer/carrosel" unique_id=545417850]
+visible = false
+
+[node name="seta" type="MeshInstance3D" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/carrocer/carrosel/setas" unique_id=1122559581]
+transform = Transform3D(-2.671143e-06, 44.15092, 4.7694937e-07, -36.36869, -1.9298977e-06, -25.032423, -25.032423, -1.9073486e-06, 36.36869, -267.23813, 71.618164, 30.106052)
+material_override = SubResource("StandardMaterial3D_4fdd4")
+mesh = SubResource("PlaneMesh_o4tx0")
+
+[node name="seta2" type="MeshInstance3D" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/carrocer/carrosel/setas" unique_id=457542396]
+transform = Transform3D(-32.558025, 28.516178, -8.723897, 11.4271, -1.9073486e-06, -42.646515, -27.54451, -33.706547, -7.3805313, -41.004944, 72.59609, 118.78275)
+material_override = SubResource("StandardMaterial3D_4fdd4")
+mesh = SubResource("PlaneMesh_o4tx0")
+
+[node name="seta3" type="MeshInstance3D" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/carrocer/carrosel/setas" unique_id=898583536]
+transform = Transform3D(-36.345387, -12.497501, -21.728529, 19.599144, 9.690438, -38.35717, 15.626581, -41.221497, -2.429449, 55.167046, 61.77016, 179.66463)
+material_override = SubResource("StandardMaterial3D_4fdd4")
+mesh = SubResource("PlaneMesh_o4tx0")
+
+[node name="seta4" type="MeshInstance3D" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/carrocer/carrosel/setas" unique_id=71932981]
+transform = Transform3D(-17.754921, -34.087204, -21.72853, 7.542418, 20.52177, -38.357174, 39.713707, -19.136961, -2.429449, 102.76998, 79.15416, 68.28402)
+material_override = SubResource("StandardMaterial3D_4fdd4")
+mesh = SubResource("PlaneMesh_o4tx0")
+
+[node name="seta5" type="MeshInstance3D" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/carrocer/carrosel/setas" unique_id=465107051]
+transform = Transform3D(14.543924, -38.026978, -17.080023, 11.513529, 21.050308, -37.062466, 40.065155, 7.7548165, 16.850815, 140.83446, 62.984093, -16.857544)
+material_override = SubResource("StandardMaterial3D_4fdd4")
+mesh = SubResource("PlaneMesh_o4tx0")
+
+[node name="seta9" type="MeshInstance3D" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/carrocer/carrosel/setas" unique_id=1571845795]
+transform = Transform3D(20.577105, -38.026978, -8.935084, 26.65129, 21.050308, -28.211637, 28.55863, 7.7548165, 32.7654, 113.28182, 41.17237, -92.75869)
+material_override = SubResource("StandardMaterial3D_4fdd4")
+mesh = SubResource("PlaneMesh_o4tx0")
+
+[node name="seta6" type="MeshInstance3D" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/carrocer/carrosel/setas" unique_id=2090979111]
+transform = Transform3D(-12.338597, 37.416306, -19.926922, -19.055538, 13.643528, 37.417156, 37.86751, 19.057217, 12.336005, -160.50612, 26.536133, -117.73506)
+material_override = SubResource("StandardMaterial3D_4fdd4")
+mesh = SubResource("PlaneMesh_o4tx0")
+
+[node name="seta7" type="MeshInstance3D" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/carrocer/carrosel/setas" unique_id=595879063]
+transform = Transform3D(-35.714344, 21.285948, -14.855881, -17.414932, -0.91110057, 40.560978, 19.248608, 38.670162, 9.133058, -78.56019, 22.914503, -214.90506)
+material_override = SubResource("StandardMaterial3D_4fdd4")
+mesh = SubResource("PlaneMesh_o4tx0")
+
+[node name="seta8" type="MeshInstance3D" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/carrocer/carrosel/setas" unique_id=1626510478]
+transform = Transform3D(-36.081787, -20.656975, -14.855882, -7.7589693, -15.617561, 40.560978, -24.232342, 35.758698, 9.133057, 68.641884, 26.768883, -168.20053)
+material_override = SubResource("StandardMaterial3D_4fdd4")
+mesh = SubResource("PlaneMesh_o4tx0")
+
+[node name="unicornio" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/carrocer" unique_id=1895949730 node_paths=PackedStringArray("seta") instance=ExtResource("14_5o557")]
 transform = Transform3D(-0.5268136, -0.07403449, 0.25887197, 0, 0.5688271, 0.1626782, -0.26925045, 0.1448554, -0.50650716, -3.1095133, 4.6484833, 4.539896)
+seta = NodePath("../carrosel/setas")
 
 [node name="Environment" type="Node3D" parent="cena principal" unique_id=267907759]
 

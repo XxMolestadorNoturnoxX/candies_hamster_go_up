@@ -1935,7 +1935,7 @@ win_screen = NodePath("../win_screen/Control")
 [node name="objetos" type="Node3D" parent="cena principal/trechos de nivel art/trecho1" unique_id=2097675822]
 
 [node name="pie" parent="cena principal/trechos de nivel art/trecho1/objetos" unique_id=2053923345 instance=ExtResource("2_42pj6")]
-transform = Transform3D(1.69, 0, 0, 0, 1.69, 0, 0, 0, 1.69, 0.009129286, -0.99901026, -0.013630688)
+transform = Transform3D(3.6941216, 0, 0, 0, 3.6941216, 0, 0, 0, 3.6941216, 0.009129286, -2.15085, 1.7886474)
 
 [node name="xest" parent="cena principal/trechos de nivel art/trecho1/objetos" unique_id=1555384313 instance=ExtResource("3_kr6l7")]
 transform = Transform3D(0.8949224, -0.18145196, -0.89345133, -0.2588078, 1.1498976, -0.49276778, 0.8741845, 0.52619076, 0.76875913, 2.5289137, -0.37084222, -7.024786)
@@ -1971,14 +1971,12 @@ transform = Transform3D(0.4355965, -0.029652985, 0.05455589, 0.030389095, -0.235
 transform = Transform3D(0.2833914, 0.29952493, -0.0743013, 0.1849444, -0.24559404, -0.28465012, -0.2470454, 0.15973401, -0.29832897, 0.6762209, 4.3345575, -28.791838)
 
 [node name="bolo2" parent="cena principal/trechos de nivel art/trecho1/objetos" unique_id=1313247972 instance=ExtResource("7_klk45")]
-transform = Transform3D(0.66926605, -0.16726229, 0.014362754, 0.16787781, 0.66681206, -0.057258923, 3.2039307e-10, 0.05903281, 0.68746996, 1.9891424, 4.496492, -19.119947)
+transform = Transform3D(1.0317215, -0.25784677, 0.022141213, 0.25879565, 1.0279385, -0.08826872, 4.939088e-10, 0.0910033, 1.059784, 1.9891424, 4.496492, -19.119947)
 
 [node name="pie3" parent="cena principal/trechos de nivel art/trecho1/objetos" unique_id=685807082 instance=ExtResource("2_42pj6")]
 transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, -0.6304693, 4.917861, -26.258675)
 
 [node name="doces" type="Node3D" parent="cena principal/trechos de nivel art/trecho1" unique_id=484274570]
-
-[node name="checkpoint" parent="cena principal/trechos de nivel art/trecho1" unique_id=118937279 instance=ExtResource("2_vx760")]
 
 [node name="trecho2" type="Node3D" parent="cena principal/trechos de nivel art" unique_id=1529982036]
 transform = Transform3D(1.335, 0, 0, 0, 1.335, 0, 0, 0, 1.335, 0, 0, 0)
@@ -2037,6 +2035,7 @@ transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, -0.6304693, 4.917861
 [node name="doces" type="Node3D" parent="cena principal/trechos de nivel art/trecho2" unique_id=1996597967]
 
 [node name="checkpoint" parent="cena principal/trechos de nivel art/trecho2" unique_id=1598039325 instance=ExtResource("2_vx760")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5973016, 1.1479084)
 
 [node name="trechos de nivel mig" type="Node3D" parent="cena principal" unique_id=1444731861]
 
@@ -2954,6 +2953,7 @@ directional_shadow_max_distance = 25.0
 environment = SubResource("Environment_8ncq5")
 
 [node name="Camera3D" type="Camera3D" parent="cena principal" unique_id=2137320714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.48787728)
 
 [node name="win_screen" type="CanvasLayer" parent="cena principal" unique_id=2023919611]
 
@@ -3087,7 +3087,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.593784, -4.2313385, -35.0
 
 [node name="hamster" parent="." unique_id=1051102226 instance=ExtResource("1_535kw")]
 physics_interpolation_mode = 1
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40036488, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40036488, 1.527131)
 wall_min_slide_angle = 0.87266463
 floor_snap_length = 0.13
 safe_margin = 0.006

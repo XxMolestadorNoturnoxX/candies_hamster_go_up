@@ -56,7 +56,10 @@ var invincible: bool
 var current_ham_phy: RigidBody3D
 var autoturndefaultwaititme
 
+@export var testing_spawnpoint: Marker3D
+
 func _ready() -> void:
+	if testing_spawnpoint: global_position = testing_spawnpoint.global_position
 	Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	autoturndefaultwaititme = start_auto_turn_time.wait_time
 

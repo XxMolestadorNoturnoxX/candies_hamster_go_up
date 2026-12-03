@@ -112,6 +112,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 [node name="SpringArm3D" type="SpringArm3D" parent="camera pivoty/camera pivotx" unique_id=2122545963]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 spring_length = 2.5
+margin = 0.5
 
 [node name="dummy_camera" type="Node3D" parent="camera pivoty/camera pivotx/SpringArm3D" unique_id=122666933]
 script = ExtResource("2_apgft")
@@ -131,7 +132,7 @@ wait_time = 0.169
 one_shot = true
 
 [node name="fallingDeathTime" type="Timer" parent="Timers" unique_id=1146278013]
-wait_time = 3.0
+wait_time = 2.0
 one_shot = true
 
 [node name="funnyFallTime" type="Timer" parent="Timers" unique_id=956022693]

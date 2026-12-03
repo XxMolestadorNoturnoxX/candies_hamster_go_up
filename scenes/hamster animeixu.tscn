@@ -1,0 +1,237 @@
+[gd_scene format=3 uid="uid://c1lqr81v80py4"]
+
+[ext_resource type="Script" uid="uid://i137tef27jn0" path="res://scripts/hamster_controllah.gd" id="1_apgft"]
+[ext_resource type="Script" uid="uid://b873klyi5xfv4" path="res://scripts/dummy_camera.gd" id="2_apgft"]
+[ext_resource type="ArrayMesh" uid="uid://cr142hlup7k1w" path="res://3D models/player mesh.tres" id="2_eh6ys"]
+[ext_resource type="PackedScene" uid="uid://y02fow7qg7ql" path="res://scenes/hamster physics.tscn" id="2_qopqs"]
+[ext_resource type="ArrayMesh" uid="uid://cnfgdca42g8n7" path="res://3D models/hamster feliz.obj" id="3_qopqs"]
+[ext_resource type="Script" uid="uid://cwiq4symi6x06" path="res://scripts/label.gd" id="4_7vfxu"]
+[ext_resource type="Texture2D" uid="uid://duwu3mlswaulg" path="res://3D models/hamster happy face.png" id="4_ls0pu"]
+[ext_resource type="PackedScene" uid="uid://dgwlf6oqh2xjo" path="res://scenes/pause.tscn" id="5_eh6ys"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qowr5"]
+albedo_texture = ExtResource("4_ls0pu")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_55mys"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t185t"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_41wlt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j1qic"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o4tx0"]
+radius = 0.16845703
+height = 0.50671387
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qopqs"]
+radius = 0.09667969
+height = 0.5341797
+
+[sub_resource type="LabelSettings" id="LabelSettings_xrivr"]
+font_size = 40
+font_color = Color(0.99607843, 0.21960784, 0.40392157, 1)
+
+[sub_resource type="Animation" id="Animation_7vfxu"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/press r:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(650.455, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_eh6ys"]
+resource_name = "move press r"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("Control/press r:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath("Control/press r:offset")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 100.0, 0.0]
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control/press r:offset")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.73333335, 0.16288151, 69, -0.76666665, -0.21996307, 0.83333325, -0.21996307, 0.014680311, -0.63333344, 0.74100596, 0.25, 0),
+"times": PackedFloat32Array(0, 2, 4)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qvwhv"]
+_data = {
+&"RESET": SubResource("Animation_7vfxu"),
+&"move press r": SubResource("Animation_eh6ys")
+}
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_o4tx0"]
+top_radius = 0.21972656
+bottom_radius = 0.21972656
+height = 0.001
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_103b5"]
+transparency = 1
+albedo_color = Color(0, 0, 0, 0.5058824)
+
+[node name="hamster" type="CharacterBody3D" unique_id=1051102226 node_paths=PackedStringArray("pauseScreen")]
+collision_layer = 2
+script = ExtResource("1_apgft")
+speed = 7
+gravity = 27
+jump_velocity = 15
+pauseScreen = NodePath("CanvasLayer/pause")
+hamster_physics = ExtResource("2_qopqs")
+
+[node name="modelo" type="Node3D" parent="." unique_id=364407617]
+
+[node name="hamster feliz" type="Node3D" parent="modelo" unique_id=485331026]
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0.003759656, 0.25993785, -0.22817954)
+
+[node name="HamsterFeliz" type="MeshInstance3D" parent="modelo/hamster feliz" unique_id=1280846377]
+cast_shadow = 0
+mesh = ExtResource("3_qopqs")
+surface_material_override/0 = SubResource("StandardMaterial3D_qowr5")
+surface_material_override/1 = SubResource("StandardMaterial3D_55mys")
+surface_material_override/2 = SubResource("StandardMaterial3D_t185t")
+surface_material_override/3 = SubResource("StandardMaterial3D_41wlt")
+surface_material_override/4 = SubResource("StandardMaterial3D_j1qic")
+
+[node name="hamster png" type="Node3D" parent="modelo" unique_id=1921992084]
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0.0006605722, 0.00071225315, -0.010209851)
+visible = false
+
+[node name="Empty_001" type="MeshInstance3D" parent="modelo/hamster png" unique_id=1058111012]
+transform = Transform3D(-1, -7.5497915e-08, -7.5497915e-08, 7.5497915e-08, 0, -1, 7.5497915e-08, -1, 0, 0, 2.5, 0)
+layers = 2
+mesh = ExtResource("2_eh6ys")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=61016117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25450134, 0)
+shape = SubResource("CapsuleShape3D_o4tx0")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=57674132]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.7768631e-08, 0.10250376, 0)
+shape = SubResource("CapsuleShape3D_qopqs")
+
+[node name="camera pivoty" type="Node3D" parent="." unique_id=407342679]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="camera pivotx" type="Node3D" parent="camera pivoty" unique_id=673513157]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.3422404, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="camera pivoty/camera pivotx" unique_id=2122545963]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+spring_length = 2.5
+
+[node name="dummy_camera" type="Node3D" parent="camera pivoty/camera pivotx/SpringArm3D" unique_id=122666933]
+script = ExtResource("2_apgft")
+
+[node name="Marker3D" type="Marker3D" parent="camera pivoty/camera pivotx/SpringArm3D/dummy_camera" unique_id=1750555803]
+
+[node name="controllah pivot" type="Node3D" parent="." unique_id=66579550]
+
+[node name="Timers" type="Node" parent="." unique_id=889280613]
+
+[node name="coyoteTime" type="Timer" parent="Timers" unique_id=1574348635]
+wait_time = 0.169
+one_shot = true
+
+[node name="jumpGraceTime" type="Timer" parent="Timers" unique_id=1837896422]
+wait_time = 0.169
+one_shot = true
+
+[node name="fallingDeathTime" type="Timer" parent="Timers" unique_id=1146278013]
+wait_time = 3.0
+one_shot = true
+
+[node name="funnyFallTime" type="Timer" parent="Timers" unique_id=956022693]
+wait_time = 10.0
+one_shot = true
+
+[node name="showPressR" type="Timer" parent="Timers" unique_id=17078441]
+wait_time = 2.05
+one_shot = true
+
+[node name="startAutoTurn" type="Timer" parent="Timers" unique_id=1926666025]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1093306129]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=124264464]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="press r" type="Label" parent="CanvasLayer/Control" unique_id=300875982]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -171.0
+offset_top = 2.455017
+offset_right = 171.0
+offset_bottom = 57.455017
+grow_horizontal = 2
+grow_vertical = 0
+text = "press R to Restart"
+label_settings = SubResource("LabelSettings_xrivr")
+vertical_alignment = 1
+script = ExtResource("4_7vfxu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Control/press r" unique_id=1401996478]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_qvwhv")
+
+[node name="pause" parent="CanvasLayer" unique_id=1924119057 instance=ExtResource("5_eh6ys")]
+visible = false
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=330281756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18830413, 0)
+target_position = Vector3(0, -100, 0)
+
+[node name="sombra" type="MeshInstance3D" parent="." unique_id=951531535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0016293256, 0)
+layers = 2
+sorting_offset = -10.685
+mesh = SubResource("CylinderMesh_o4tx0")
+surface_material_override/0 = SubResource("StandardMaterial3D_103b5")
+
+[connection signal="timeout" from="Timers/fallingDeathTime" to="." method="_on_falling_death_time_timeout"]
+[connection signal="timeout" from="Timers/funnyFallTime" to="." method="_on_funny_fall_time_timeout"]
+[connection signal="timeout" from="Timers/showPressR" to="." method="_on_show_press_r_timeout"]
+[connection signal="timeout" from="Timers/startAutoTurn" to="." method="_on_start_auto_turn_timeout"]

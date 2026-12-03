@@ -5,6 +5,8 @@ var arrival_posy: float
 @export var offset: float
 var isBobbin: bool
 
+@export var nobobbin: bool = false
+
 func start():
 	get_parent().anchor_bottom = 1.1
 	print("lets fucking")
@@ -14,10 +16,11 @@ func start():
 	arrival_tween.kill()
 	arrival_posy = position.y
 	print("see")
-	$AnimationPlayer.play("move press r")
+	if not nobobbin: $AnimationPlayer.play("move press r")
 	isBobbin = true
 
 func _process(delta: float) -> void:
+	if nobobbin: return
 	if not visible:
 		$AnimationPlayer.stop()
 		isBobbin = false

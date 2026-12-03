@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://cwiq4symi6x06" path="res://scripts/label.gd" id="4_7vfxu"]
 [ext_resource type="Texture2D" uid="uid://duwu3mlswaulg" path="res://3D models/hamster happy face.png" id="4_ls0pu"]
 [ext_resource type="PackedScene" uid="uid://dgwlf6oqh2xjo" path="res://scenes/pause.tscn" id="5_eh6ys"]
+[ext_resource type="Animation" uid="uid://b85g2i5a5jp03" path="res://一outrascoisas/move press r.res" id="8_qowr5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qowr5"]
 albedo_texture = ExtResource("4_ls0pu")
@@ -28,7 +29,7 @@ height = 0.50671387
 radius = 0.09667969
 height = 0.5341797
 
-[sub_resource type="LabelSettings" id="LabelSettings_xrivr"]
+[sub_resource type="LabelSettings" id="LabelSettings_p16ke"]
 font_size = 40
 font_color = Color(0.99607843, 0.21960784, 0.40392157, 1)
 
@@ -46,50 +47,10 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0)
 }
 
-[sub_resource type="Animation" id="Animation_eh6ys"]
-resource_name = "move press r"
-length = 4.0
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = false
-tracks/0/path = NodePath("Control/press r:position:y")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
-"update": 0,
-"values": []
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = false
-tracks/1/path = NodePath("Control/press r:offset")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1, 2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.0, 100.0, 0.0]
-}
-tracks/2/type = "bezier"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Control/press r:offset")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"handle_modes": PackedInt32Array(0, 0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.73333335, 0.16288151, 69, -0.76666665, -0.21996307, 0.83333325, -0.21996307, 0.014680311, -0.63333344, 0.74100596, 0.25, 0),
-"times": PackedFloat32Array(0, 2, 4)
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_qvwhv"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vs5a8"]
 _data = {
 &"RESET": SubResource("Animation_7vfxu"),
-&"move press r": SubResource("Animation_eh6ys")
+&"move press r": ExtResource("8_qowr5")
 }
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_o4tx0"]
@@ -188,7 +149,7 @@ autostart = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1093306129]
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=124264464]
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1901998475]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -196,7 +157,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="press r" type="Label" parent="CanvasLayer/Control" unique_id=300875982]
+[node name="press r" type="Label" parent="CanvasLayer/Control" unique_id=41189193]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -210,13 +171,13 @@ offset_bottom = 57.455017
 grow_horizontal = 2
 grow_vertical = 0
 text = "press R to Restart"
-label_settings = SubResource("LabelSettings_xrivr")
+label_settings = SubResource("LabelSettings_p16ke")
 vertical_alignment = 1
 script = ExtResource("4_7vfxu")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Control/press r" unique_id=1401996478]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Control/press r" unique_id=42508374]
 root_node = NodePath("../../..")
-libraries/ = SubResource("AnimationLibrary_qvwhv")
+libraries/ = SubResource("AnimationLibrary_vs5a8")
 
 [node name="pause" parent="CanvasLayer" unique_id=1924119057 instance=ExtResource("5_eh6ys")]
 visible = false

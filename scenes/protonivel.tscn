@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://cnvo78m3lh62l"]
 
 [ext_resource type="PackedScene" uid="uid://ciki4q137urrf" path="res://scenes/hamster.tscn" id="1_7k388"]
-[ext_resource type="PackedScene" uid="uid://y02fow7qg7ql" path="res://scenes/hamster physics.tscn" id="2_7k388"]
 [ext_resource type="PackedScene" uid="uid://cc6cfs7ac2h8o" path="res://scenes/checkpoint.tscn" id="2_xvypc"]
 [ext_resource type="PackedScene" uid="uid://c5tbs4acd00nt" path="res://3D models/bolo.tscn" id="3_vlmi0"]
 [ext_resource type="PackedScene" uid="uid://b8wew5q2o3sot" path="res://3D models/cavalo.tscn" id="4_moim8"]
@@ -53,7 +52,6 @@ font_color = Color(0.99607843, 0.21960784, 0.40392157, 1)
 
 [node name="hamster" parent="." unique_id=1051102226 instance=ExtResource("1_7k388")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8948198, -0.9875818)
-hamster_physics = ExtResource("2_7k388")
 
 [node name="checkpoints" type="Node3D" parent="." unique_id=579724778]
 
@@ -146,7 +144,6 @@ environment = SubResource("Environment_p7hu7")
 
 [node name="win_area" parent="." unique_id=724903007 node_paths=PackedStringArray("win_screen") instance=ExtResource("23_pm63b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1788998, -32.063164, 6.173279)
-visible = false
 win_screen = NodePath("../CanvasLayer/Control")
 
 [node name="candies" type="Node3D" parent="." unique_id=1005540685]

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dqicsox8rfane"]
+
+[ext_resource type="PackedScene" uid="uid://dvfq6kh0rtqw4" path="res://scenes/cena_principal.tscn" id="1_dwa7c"]
+
+[node name="migs" type="Node3D" unique_id=1004934422]
+
+[node name="cena principal" parent="." unique_id=271155854 instance=ExtResource("1_dwa7c")]

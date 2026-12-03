@@ -2,13 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://ohrx8n2icaee" path="res://imagens/ceis/Epic_GloriousPink_edited_boooom3.png" id="1_afkg8"]
 [ext_resource type="PackedScene" uid="uid://ciki4q137urrf" path="res://scenes/hamster.tscn" id="1_r3ap5"]
-[ext_resource type="PackedScene" uid="uid://cc6cfs7ac2h8o" path="res://scenes/checkpoint.tscn" id="2_0438f"]
 [ext_resource type="Texture2D" uid="uid://bdt4coqe8d6ni" path="res://HAMSTER.png" id="2_r3ap5"]
 [ext_resource type="Shader" uid="uid://d3bn272fwpbaq" path="res://scripts/hsl.gdshader" id="3_4m1tu"]
-[ext_resource type="PackedScene" uid="uid://b0l5cuad1kbxp" path="res://3D models/cudo.tscn" id="4_8ncq5"]
 [ext_resource type="Shader" uid="uid://bmfdjab22k647" path="res://scenes/exposure.gdshader" id="4_qivkf"]
-[ext_resource type="PackedScene" uid="uid://cnbulrljbpq8y" path="res://scenes/moving_component.tscn" id="5_8ncq5"]
-[ext_resource type="PackedScene" uid="uid://cik4t6cxb0n82" path="res://3D models/war_drobe.tscn" id="6_4m1tu"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_0438f"]
 panorama = ExtResource("1_afkg8")
@@ -43,133 +39,6 @@ wall_min_slide_angle = 0.87266463
 [node name="trechos de nivel art" type="Node3D" parent="." unique_id=790310760]
 
 [node name="trechos de nivel mig" type="Node3D" parent="." unique_id=1444731861]
-
-[node name="trecho" type="Node3D" parent="trechos de nivel mig" unique_id=1527982834]
-
-[node name="checkpoint" parent="trechos de nivel mig/trecho" unique_id=118937279 instance=ExtResource("2_0438f")]
-transform = Transform3D(4.315, 0, 0, 0, 4.315, 0, 0, 0, 4.315, -0.69116217, 6.994171, 0.7646326)
-
-[node name="coisas" type="Node3D" parent="trechos de nivel mig/trecho" unique_id=596999816]
-
-[node name="Node3D" type="Node3D" parent="trechos de nivel mig/trecho/coisas" unique_id=1808842644]
-transform = Transform3D(2.195, 0, 0, 0, 2.195, 0, 0, 0, 2.195, 0, 0, 0)
-
-[node name="war drobe" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=191953300 instance=ExtResource("6_4m1tu")]
-transform = Transform3D(0.9544637, 0.2853608, 0.08699484, -0.2983268, 0.91298044, 0.27833036, -1.490116e-08, -0.2916091, 0.95653754, -1.9662611, 0, -0.64041305)
-
-[node name="sfsdfg" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=797306801 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(0.10021869, 0.029962882, 0.009134458, -0.031324312, 0.09586294, 0.029224686, -3.9115546e-09, -0.030618953, 0.10043645, -0.7717651, 3.137401, 0.0055187047)
-
-[node name="sfsdfg2" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=581674632 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(-0.10048786, -0.005423731, 0.029962886, 0.026779015, 0.03343919, 0.095862955, -0.014493992, 0.09938515, -0.030618949, -0.5418912, 3.0640137, 0.0021986063)
-
-[node name="sfsdfg3" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=600616132 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(-0.09719471, -0.029962873, 0.026084682, 0.035847653, -0.09586294, 0.023457196, 0.017121041, 0.030618956, 0.098966405, -0.678875, 3.0313594, -0.23558159)
-
-[node name="sfsdfg4" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=342280419 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(0.0900773, -0.02996288, -0.04486981, -0.039792508, -0.095862955, -0.015869766, -0.036436643, 0.03061894, -0.093594074, -0.39342606, 2.8900223, -0.39875132)
-
-[node name="sfsdfg6" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=1561402746 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(0.145, 0, 0, 0, -0.14500001, 1.2676301e-08, 0, -1.2676304e-08, -0.14499998, -0.83250964, 2.523308, -1.1825897)
-
-[node name="sfsdfg9" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=862020195 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(0.10736003, 0.073306344, 0, 0.06913334, -0.10124852, 0.043235604, 0.02438034, -0.03570597, -0.122599676, -0.4860348, 1.9084191, -1.2122316)
-
-[node name="sfsdfg10" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=767567584 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(-0.12294255, -0.04737255, -0.029427405, -0.05259389, 0.074796915, 0.099319205, -0.018547589, 0.10191302, -0.08657208, -1.453, 2.047, -1.62)
-
-[node name="sfsdfg11" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=1867501744 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(-0.09855658, 0.0058479067, -0.015887203, 0.016471792, 0.011454775, -0.09796666, -0.0039091595, -0.09916951, -0.012252683, -1.1401844, 2.972982, -4.942232)
-
-[node name="sfsdfg20" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=1695055574 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(-0.13464262, 0.007894695, 0.005834962, -0.004901339, 0.015463936, -0.13402182, -0.008505877, -0.13387884, -0.01513637, -3.1188493, 4.2523103, -7.135217)
-
-[node name="sfsdfg21" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=780496061 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(0.18451022, 0.010818644, -0.007996073, 0.006716661, 0.021191405, 0.1836595, 0.011656185, -0.18346357, 0.020742517, -3.4862778, 4.85039, -7.723285)
-
-[node name="sfsdfg31" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=1685985364 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(0.16789311, 0.036148444, -0.06877642, 0.07543497, -0.036605757, 0.16490781, 0.018613761, -0.17770287, -0.047960594, -3.6916344, 5.985605, -6.0769496)
-
-[node name="sfsdfg23" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=990980921 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(0.18451022, 0.010818644, -0.007996073, 0.006716661, 0.021191405, 0.1836595, 0.011656185, -0.18346357, 0.020742517, -5.394888, 3.8919573, -5.91517)
-
-[node name="sfsdfg24" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=894952879 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(-0.07355529, 0.024241647, -0.16800879, -0.02220904, 0.18015552, 0.035717525, 0.16828954, 0.03437044, -0.06871895, -6.022215, 4.387539, -6.383766)
-
-[node name="sfsdfg22" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=1318985650 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(-0.13464262, 0.007894695, 0.005834962, -0.004901339, 0.015463936, -0.13402182, -0.008505877, -0.13387884, -0.01513637, -4.7574887, 3.5972986, -5.5526114)
-
-[node name="sfsdfg25" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=734893416 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(-0.13464262, 0.007894695, 0.005834962, -0.004901339, 0.015463936, -0.13402182, -0.008505877, -0.13387884, -0.01513637, -2.7081778, 2.4335053, -5.7951746)
-
-[node name="sfsdfg26" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=1834489028 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(-0.09973525, -0.005688475, 0.004530001, -0.0036306211, 0.09292796, 0.03675882, -0.006300655, 0.036497038, -0.09288847, -2.442491, 2.3222399, -6.2445636)
-
-[node name="sfsdfg29" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=1700918978 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(-0.09973526, 0.00024904503, 0.007267574, -0.0036306216, 0.08488837, -0.052733134, -0.006300655, -0.05285737, -0.08465458, -2.3479009, 1.179267, -4.539718)
-
-[node name="sfsdfg27" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=1884665632 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(-0.098364845, 0.00597971, -0.016988272, 0.017452307, 0.008357225, -0.098110005, -0.0044469475, -0.099470586, -0.00926417, -3.0681696, 2.037232, -5.5830865)
-
-[node name="sfsdfg28" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=561955876 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(-0.040819306, 0.0038868103, -0.050434876, 0.050552618, 0.005432196, -0.04049596, 0.0017934153, -0.064655885, -0.00643426, -3.298262, 2.1665447, -5.3155694)
-
-[node name="sfsdfg19" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=1398539063 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(-0.097698934, 0.038223498, 0.0043453537, -0.03560821, -0.0853644, -0.049698822, -0.014559291, -0.047716696, 0.09239124, -2.5974715, 2.2471209, -3.7038374)
-
-[node name="sfsdfg18" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=1443694224 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(-0.04466419, -0.011290545, -0.038440008, 0.034369033, 0.01878576, -0.045451775, 0.020588327, -0.055853546, -0.0075167585, -0.788, 2.387, -3.2)
-
-[node name="sfsdfg13" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=335526188 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(0.023745148, -0.021054465, -0.0509203, -0.03857356, 0.03324307, -0.031732928, 0.03934779, 0.045294672, -0.00037973188, -0.48870677, 1.1035657, -2.5805337)
-
-[node name="sfsdfg12" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=276520864 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(-0.05016784, -0.021054465, 0.025296196, 0.010654697, 0.03324307, 0.04879934, -0.031139452, 0.045294672, -0.024056742, -1.8613781, 2.3111496, -2.6266084)
-
-[node name="sfsdfg5" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=1868685506 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(0.09007731, -0.008927513, -0.05321065, -0.0397925, -0.080924, -0.053785358, -0.036436647, 0.06630691, -0.072806336, -0.49031234, 2.794784, -0.73798394)
-
-[node name="sfsdfg7" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=775985033 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(0.18365264, -0.027078122, -0.05969486, -0.021792665, -0.19270511, 0.020367105, -0.061820533, -0.012510583, -0.18451749, -0.92209995, 2.0219545, -1.7807994)
-
-[node name="sfsdfg8" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=1606229709 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(0.24088484, -0.03679848, 0.104141004, -0.040518813, -0.2618813, 0.00118622, 0.10275068, -0.017001562, -0.24367651, -1.2637076, 1.6146561, -2.6520474)
-
-[node name="sfsdfg14" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=1484867119 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(-0.06505549, 0.29668, -0.17392173, -0.32335722, -0.11303173, -0.07186034, -0.11708056, 0.14732555, 0.2951056, -1.8921458, 1.4290847, -3.8200963)
-
-[node name="sfsdfg15" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=551030733 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(-0.34191465, 0.06602408, 0.2689519, 0.20507513, 0.3475359, 0.17539367, -0.18611419, 0.26164782, -0.3008353, -2.563996, 2.0091162, -5.0487356)
-
-[node name="sfsdfg16" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=1601312135 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(0.31074524, -0.29340467, 0.33007735, -0.44114918, -0.22506073, 0.21525586, 0.020611823, -0.3935243, -0.36920705, -3.4301803, 3.0151827, -6.1664796)
-
-[node name="sfsdfg17" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=1552174001 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(-0.52767617, -0.21284688, 0.31425142, -0.02153701, 0.5540977, 0.3391343, -0.37893796, 0.26490006, -0.45687416, -4.669085, 4.722074, -6.8235526)
-
-[node name="sfsdfg30" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=272987428 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(0.33818504, 0.87999105, -0.623014, 0.8374729, 0.19685933, 0.7326564, 0.6790949, -0.6810008, -0.5932689, -6.4020567, 6.9159164, -7.3240905)
-
-[node name="plat" type="Node3D" parent="trechos de nivel mig/trecho/coisas/Node3D" unique_id=2069435134]
-transform = Transform3D(0.45558092, 0, 0, 0, 0.45558092, 0, 0, 0, 0.45558092, 1.06747, -0.12870044, 0)
-
-[node name="sfsdfg" parent="trechos de nivel mig/trecho/coisas/Node3D/plat" unique_id=67201904 instance=ExtResource("4_8ncq5")]
-transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -2.3841858e-07, 2.9802322e-08, 0)
-
-[node name="movingComponent" parent="trechos de nivel mig/trecho/coisas/Node3D/plat" unique_id=1752581751 instance=ExtResource("5_8ncq5")]
-
-[node name="Marker3D" parent="trechos de nivel mig/trecho/coisas/Node3D/plat/movingComponent/markers" parent_id_path=PackedInt32Array(1752581751, 1604722836) index="0" unique_id=2091537212]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5901103, 0, -0.012124836)
-
-[node name="Marker3D3" type="Marker3D" parent="trechos de nivel mig/trecho/coisas/Node3D/plat/movingComponent/markers" parent_id_path=PackedInt32Array(1752581751, 1604722836) index="1" unique_id=1022871966]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2369647, 0, -2.8213828)
-gizmo_extents = 2.35
-
-[node name="Marker3D2" type="Marker3D" parent="trechos de nivel mig/trecho/coisas/Node3D/plat/movingComponent/markers" parent_id_path=PackedInt32Array(1752581751, 1604722836) index="2" unique_id=358072431]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.830589, 0, -4.1302347)
-gizmo_extents = 2.35
-
-[node name="doces" type="Node3D" parent="trechos de nivel mig/trecho" unique_id=1466082898]
 
 [node name="Environment" type="Node3D" parent="." unique_id=267907759]
 
@@ -278,6 +147,3 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_behavior_recursive = 1
-
-[editable path="trechos de nivel mig/trecho/coisas/Node3D/plat/sfsdfg"]
-[editable path="trechos de nivel mig/trecho/coisas/Node3D/plat/movingComponent"]

@@ -85,7 +85,7 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("ragdoll"):
 		ragdoll()
 	if Input.is_action_just_pressed("tacar"):
-		pass
+		Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 
 
 func move_camera_by_rad(radians: Vector2):
@@ -168,7 +168,7 @@ func handle_movement():
 		
 		if Input.is_action_pressed("back"):
 			#target_character_rotation_y*=0.5
-			target_character_rotation_y+=PI
+			target_character_rotation_y += PI
 		
 		#if Input.is_action_just_pressed("back"):
 			#create_tween().tween_property(camera_pivoty, "rotation:y", \

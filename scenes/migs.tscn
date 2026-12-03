@@ -624,7 +624,7 @@ win_screen = NodePath("../win_screen/Control")
 
 [node name="hamster" parent="cena principal" unique_id=1051102226 instance=ExtResource("1_535kw")]
 physics_interpolation_mode = 1
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.774014, 132.1449, -75.86061)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40036488, 0)
 wall_min_slide_angle = 0.87266463
 floor_snap_length = 0.13
 safe_margin = 0.006

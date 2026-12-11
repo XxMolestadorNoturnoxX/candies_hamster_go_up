@@ -16,8 +16,8 @@ func _process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("tacar") and canTomarHit:
 		tomar_hit()
-	
-	look_at(get_tree().get_first_node_in_group("hamster").global_position)
+	if get_tree().get_first_node_in_group("hamster"):
+		look_at(get_tree().get_first_node_in_group("hamster").global_position)
 	
 	if vidas <= 0:
 		explodir()

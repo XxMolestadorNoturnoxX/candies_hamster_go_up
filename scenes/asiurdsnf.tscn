@@ -2966,7 +2966,7 @@ material_override = SubResource("StandardMaterial3D_4fdd4")
 mesh = SubResource("PlaneMesh_o4tx0")
 
 [node name="unicornio" parent="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/carrocer" unique_id=1895949730 node_paths=PackedStringArray("seta") instance=ExtResource("18_8b1x5")]
-transform = Transform3D(-0.3118633, -0.2215175, 0.45133132, -0.030101763, 0.5383841, 0.243444, -0.5018604, 0.10536176, -0.2950656, -6.572955, 4.6484833, 4.874628)
+transform = Transform3D(-0.31566676, -0.30573958, 0.3961143, -0.08262864, 0.4937692, 0.31526682, -0.49351373, 0.112889156, -0.30615193, -8.814828, 3.5975416, -0.11449394)
 seta = NodePath("../carrosel/setas")
 
 [node name="Environment" type="Node3D" parent="cena principal" unique_id=267907759]
@@ -3120,7 +3120,7 @@ grow_vertical = 2
 mouse_behavior_recursive = 1
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2137320714]
-transform = Transform3D(-0.305264, -0.7162039, 0.62758726, -0.25111052, 0.6962607, 0.6724318, -0.9185627, 0.04767543, -0.39238966, 0, 133.71912, -18.79742)
+transform = Transform3D(-0.4981112, -0.73161113, 0.4654357, 0.22037312, 0.41233006, 0.8839794, -0.8386424, 0.54288954, -0.044158824, -6.794385, 133.3319, -19.814146)
 
 [connection signal="body_entered" from="cena principal/win_area" to="cena principal/win_area" method="_on_body_entered"]
 [connection signal="body_entered" from="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/carrocer/carrosel/area de combate" to="cena principal/trechos de nivel mig/trecho pre carrocer/coisas/carrocer/carrosel/area de combate" method="_on_body_entered"]
